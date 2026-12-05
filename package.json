@@ -1,0 +1,42 @@
+{
+  "name": "folio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun --bun nuxt build",
+    "dev": "bun --bun nuxt dev",
+    "generate": "bun --bun nuxt generate",
+    "preview": "bun --bun nuxt preview",
+    "postinstall": "bun --bun nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/image": "2.2.1",
+    "@nuxt/ui": "4.13.1",
+    "@tiptap/core": "^3",
+    "@tiptap/extension-bubble-menu": "^3",
+    "@tiptap/extension-code": "^3",
+    "@tiptap/extension-collaboration": "^3",
+    "@tiptap/extension-drag-handle": "^3",
+    "@tiptap/extension-drag-handle-vue-3": "^3",
+    "@tiptap/extension-floating-menu": "^3",
+    "@tiptap/extension-horizontal-rule": "^3",
+    "@tiptap/extension-image": "^3",
+    "@tiptap/extension-mention": "^3",
+    "@tiptap/extension-node-range": "^3",
+    "@tiptap/extension-placeholder": "^3",
+    "@tiptap/markdown": "^3",
+    "@tiptap/pm": "^3",
+    "@tiptap/starter-kit": "^3",
+    "@tiptap/suggestion": "^3",
+    "@tiptap/vue-3": "^3",
+    "allo-font": "^1.2.3",
+    "motion-v": "^2.13.0",
+    "nuxt": "^4.7.1",
+    "nuxt-studio": "1.8.2",
+    "tailwindcss": "^4",
+    "typescript": "^7.0.2",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "HarmonixJS",
+  "category": "",
+  "description": "A TypeScript framework for building Discord bots — simple, efficient, developer-friendly.",
+  "url": "https://github.com/harmonix-js/harmonix",
+  "screenshotUrl": "/projects/harmonix.png",
+  "release": "2026",
+  "date": "",
+  "tags": ["TypeScript", "Discord", "Framework"]
+}
