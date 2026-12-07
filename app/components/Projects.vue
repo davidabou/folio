@@ -64,7 +64,7 @@ function onEnter(name: string, e: MouseEvent) {
 
       <ListHead v-if="!featured" :columns="['No.', 'Part', 'Rel.', 'Ref.']" />
 
-      <div ref="container" class="relative isolate col-span-full grid grid-cols-subgrid" @mousemove="onMove" @mouseleave="active = null">
+      <div ref="container" class="relative z-10 col-span-full grid grid-cols-subgrid" @mousemove="onMove" @mouseleave="active = null">
         <component
           :is="href(project) ? NuxtLink : 'div'"
           v-for="(project, index) in shown"
