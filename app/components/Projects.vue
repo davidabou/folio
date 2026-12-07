@@ -1,115 +1,145 @@
 <script setup lang="ts">
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  useVelocity
-} from 'motion-v'
+import { motion } from 'motion-v'
 
-const { data: projects } = await useAsyncData('projects', () =>
-  queryCollection('projects').all()
-)
+const { featured = false } = defineProps<{
+  featured?: boolean
+}>()
+
+const { data: projects } = await useAsyncData(featured ? 'projects-featured' : 'projects', () => {
+  const query = queryCollection('projects')
+  return (featured ? query.where('featured', '=', true) : query).order('date', 'DESC').order('stem', 'ASC').all()
+})
+
+const NuxtLink = resolveComponent('NuxtLink')
+
+const { search, sort, selectedTags, allTags, shown: filtered } = useListFilter(projects, {
+  text: p => [p.name, p.description],
+  name: p => p.name
+})
+const shown = computed(() => featured ? projects.value ?? [] : filtered.value)
+
+const href = (project: { url?: string, github?: string }) => project.url || project.github
 
 const hostname = (url: string) => new URL(url).hostname
 
 const container = ref<HTMLElement>()
 const active = ref<string | null>(null)
-const reducedMotion = useReducedMotion()
+const { style: follow, reducedMotion, move: onMove, snap } = useCursorFollow(container)
 
-const mouseX = useMotionValue(0)
-const mouseY = useMotionValue(0)
-
-const follow = { stiffness: 150, damping: 20, mass: 0.5 }
-const x = useSpring(mouseX, follow)
-const y = useSpring(mouseY, follow)
-
-const velocityX = useVelocity(x)
-const tilt = useTransform(velocityX, [-1500, 0, 1500], [-15, 0, 15], { clamp: true })
-const rotate = useSpring(tilt, { stiffness: 300, damping: 30 })
+const pop = { type: 'spring', stiffness: 300, damping: 26 } as const
+const fade = { duration: 0.25, ease: 'easeInOut' } as const
+const swap = { type: 'spring', stiffness: 800, damping: 56 } as const
 
 const hasPreview = computed(() =>
   !!projects.value?.find(p => p.name === active.value)?.screenshotUrl
 )
 
-function onMove(e: MouseEvent) {
-  const rect = container.value!.getBoundingClientRect()
-  mouseX.set(e.clientX - rect.left)
-  mouseY.set(e.clientY - rect.top)
-}
-
 function onEnter(name: string, e: MouseEvent) {
   onMove(e)
   // Coming from outside the list: start at the cursor instead of flying in
-  if (!active.value || reducedMotion.value) {
-    x.jump(mouseX.get())
-    y.jump(mouseY.get())
-  }
+  if (!active.value || reducedMotion.value) snap()
   active.value = name
 }
 </script>
 
 <template>
-  <section class="relative flex flex-col items-start gap-4 space-y-4 sm:flex-row lg:block">
-    <SectionHeading symbol="β" label="Projects" />
+  <section class="rule-b">
+    <SectionHeading v-if="featured" label="Projects" />
 
-    <div ref="container" class="relative" @mousemove="onMove" @mouseleave="active = null">
-      <NuxtLink
-        v-for="project in projects"
-        :key="project.name"
-        :to="project.url"
-        target="_blank"
-        class="relative flex items-baseline gap-3 rounded-md px-4 py-3 -mx-4 hover:bg-elevated/75"
-        @mouseenter="onEnter(project.name, $event)"
-      >
-        <div class="flex flex-col w-full">
-          <span class="font-medium">{{ project.name }}</span>
+    <!-- Rows share the outer grid's tracks through subgrid, so the auto columns fit their widest cell -->
+    <div
+      class="grid"
+      :class="featured ? 'grid-cols-[3.5rem_minmax(0,1fr)_auto]' : 'grid-cols-[3.5rem_minmax(0,1fr)_auto_auto]'"
+    >
+      <ListToolbar
+        v-if="!featured"
+        v-model:search="search"
+        v-model:sort="sort"
+        v-model:selected="selectedTags"
+        :tags="allTags"
+        :shown="shown.length"
+        :total="projects?.length ?? 0"
+        label="Search projects"
+      />
 
-          <span class="mt-1 text-sm text-muted">{{ project.description }}</span>
-        </div>
+      <ListHead v-if="!featured" :columns="['No.', 'Part', 'Rel.', 'Ref.']" />
 
-        <div class="flex text-xs text-muted space-x-1">
-          <span class=" font-mono">
-            {{ hostname(project.url) }}
+      <div ref="container" class="relative isolate col-span-full grid grid-cols-subgrid" @mousemove="onMove" @mouseleave="active = null">
+        <component
+          :is="href(project) ? NuxtLink : 'div'"
+          v-for="(project, index) in shown"
+          :key="project.name"
+          :to="href(project)"
+          :target="href(project) ? '_blank' : undefined"
+          class="group col-span-full grid grid-cols-subgrid border-b border-rule"
+          @mouseenter="onEnter(project.name, $event)"
+        >
+          <span
+            class="mono border-r border-rule pt-4 pl-5"
+            :class="active === project.name ? 'text-acc' : 'text-mute'"
+          >
+            {{ rowNumber(index) }}
           </span>
-          <span class="font-sans">↗</span>
-        </div>
-      </NuxtLink>
 
-      <motion.div
-        aria-hidden="true"
-        class="pointer-events-none absolute left-0 top-0 z-10 hidden [@media(hover:hover)]:block"
-        :style="reducedMotion ? { x: mouseX, y: mouseY } : { x, y }"
-      >
-        <div class="-translate-x-1/2 -translate-y-full pb-4">
-          <AnimatePresence>
-            <motion.div
-              v-if="hasPreview"
-              key="preview"
-              class="relative aspect-video w-64 overflow-hidden rounded-lg bg-elevated shadow-xl ring-1 ring-default"
-              :style="{ rotate: reducedMotion ? 0 : rotate }"
-              :initial="{ opacity: 0, scale: 0.8 }"
-              :animate="{ opacity: 1, scale: 1 }"
-              :exit="{ opacity: 0, scale: 0.8 }"
-              :transition="{ type: 'spring', stiffness: 260, damping: 20 }"
-            >
-              <template v-for="project in projects" :key="project.name">
+          <span class="flex min-w-0 flex-col gap-1 px-5 py-3.5">
+            <span class="font-medium">{{ project.name }}</span>
+            <span class="text-sm text-mute">{{ project.description }}</span>
+          </span>
+
+          <span v-if="!featured" class="mono hidden border-l border-rule pt-4 pr-5 pl-4 text-nowrap text-mute sm:block">
+            <NuxtTime
+              v-if="project.date"
+              :datetime="project.date"
+              locale="en"
+              month="short"
+              year="numeric"
+              time-zone="UTC"
+            />
+          </span>
+
+          <span
+            class="mono hidden pt-4 tracking-normal normal-case text-nowrap text-mute group-hover:text-acc sm:block"
+            :class="featured ? 'px-5' : 'border-l border-rule pr-5 pl-4'"
+          >
+            <template v-if="href(project)"><span class="link">{{ hostname(href(project)!) }}</span> <span class="arrow">&nearr;</span></template>
+          </span>
+        </component>
+
+        <motion.div
+          aria-hidden="true"
+          class="pointer-events-none absolute left-0 top-0 z-10 hidden [@media(hover:hover)]:block"
+          :style="follow"
+        >
+          <motion.div
+            class="relative -ml-40 -mt-25 h-50 w-80 overflow-hidden border border-frame bg-paper shadow-[0_10px_30px_rgb(0_0_0/0.22)]"
+            :initial="false"
+            :animate="hasPreview ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }"
+            :transition="{ ...pop, opacity: fade }"
+          >
+            <template v-for="project in projects" :key="project.name">
+              <motion.div
+                v-if="project.screenshotUrl"
+                class="absolute inset-0"
+                :initial="false"
+                :animate="active === project.name ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.12 }"
+                :transition="swap"
+              >
                 <NuxtImg
-                  v-if="project.screenshotUrl"
                   :src="project.screenshotUrl"
                   alt=""
-                  width="512"
+                  width="640"
                   loading="eager"
-                  class="absolute inset-0 size-full object-cover transition-opacity duration-200"
-                  :class="active === project.name ? 'opacity-100' : 'opacity-0'"
+                  class="size-full object-cover"
                 />
-              </template>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </motion.div>
+              </motion.div>
+            </template>
+          </motion.div>
+        </motion.div>
+      </div>
     </div>
+
+    <NuxtLink v-if="featured" to="/projects" class="mono block py-4 pr-5 pl-19">
+      All projects <span class="arrow">&rarr;</span>
+    </NuxtLink>
   </section>
 </template>

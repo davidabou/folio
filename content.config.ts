@@ -7,7 +7,9 @@ export default defineContentConfig({
       source: '**/*.md',
       schema: z.object({
         title: z.string().optional(),
-        description: z.string().optional()
+        description: z.string().optional(),
+        date: z.string().optional(),
+        tags: z.array(z.string()).optional()
       })
     }),
     projects: defineCollection({
@@ -16,13 +18,23 @@ export default defineContentConfig({
       schema: z.object({
         name: z.string(),
         description: z.string(),
-        category: z.string(),
-        release: z.string().optional(),
         date: z.string(),
-        url: z.string(),
+        url: z.string().optional(),
         github: z.string().optional(),
         screenshotUrl: z.string().optional(),
-        tags: z.array(z.string()).optional()
+        tags: z.array(z.string()).optional(),
+        featured: z.boolean().optional()
+      })
+    }),
+    writings: defineCollection({
+      type: 'page',
+      source: '2.writings/*.md',
+      schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        date: z.string(),
+        tags: z.array(z.string()).optional(),
+        featured: z.boolean().optional()
       })
     })
   }

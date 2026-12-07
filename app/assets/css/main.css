@@ -2,34 +2,219 @@
 @import "@nuxt/ui";
 
 @theme {
-  --font-sans: 'Allo', sans-serif;
-  --font-mono: 'Geist Mono', monospace;
+  --font-sans: 'Allo', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', serif;
 }
 
-:root {
-  --ui-radius: 0.5rem;
-  --ui-primary: black;
-  --ui-container: 36rem
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-frame: var(--frame);
+  --color-acc: var(--acc);
 }
 
 :root, .light {
-  --ui-bg-muted: var(--ui-color-neutral-100);
-  --ui-bg-elevated: var(--ui-color-neutral-100);
-  --ui-bg-accented: var(--ui-color-neutral-200);
-  --ui-text: var(--ui-color-neutral-900);
-  --ui-text-highlighted: var(--ui-color-neutral-950);
+  --paper: oklch(98.5% 0 0);
+  --ink: oklch(14.5% 0 0);
+  --mute: oklch(47.5% 0 0);
+  --rule: oklch(94.6% 0 0);
+  --frame: oklch(89.4% 0 0);
+  --acc: oklch(49.1% 0.216 264.5);
 }
 
 .dark {
-  --ui-bg: var(--ui-color-neutral-950);
-  --ui-bg-muted: var(--ui-color-neutral-900);
-  --ui-bg-elevated: var(--ui-color-neutral-900);
-  --ui-bg-accented: var(--ui-color-neutral-800);
-  --ui-text: var(--ui-color-neutral-100);
-  --ui-text-highlighted: var(--ui-color-neutral-50);
-  --ui-primary: white;
+  --paper: oklch(14.5% 0 0);
+  --ink: oklch(94.6% 0 0);
+  --mute: oklch(69.3% 0 0);
+  --rule: oklch(21.8% 0 0);
+  --frame: oklch(30.1% 0 0);
+  --acc: oklch(69.8% 0.158 271.8);
+}
+
+:root, .light, .dark {
+  --ui-bg: var(--paper);
+  --ui-text: var(--ink);
+  --ui-text-highlighted: var(--ink);
+  --ui-text-muted: var(--mute);
+  --ui-primary: var(--acc);
 }
 
 body {
   font-variation-settings: "ROND" 20;
+}
+
+@layer base {
+  a:hover {
+    color: var(--acc);
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .link {
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-decoration-thickness: .5px;
+    text-underline-offset: 4px;
+  }
+
+  /* inline-block keeps the arrow out of its link's underline */
+  .arrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-variation-settings: "ROND" 0;
+  }
+
+  .page-title {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+  }
+
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* In a writing, the serif follows the paragraph's size, a touch bigger since Instrument Serif runs small */
+  article .serif {
+    font-size: 1.15em;
+  }
+
+  /* A writing's headings show a "#" on hover, hung in the left gutter so the text doesn't move */
+  article :is(h2, h3, h4) {
+    position: relative;
+  }
+
+  article :is(h2, h3, h4)::before {
+    content: "#";
+    position: absolute;
+    right: 100%;
+    padding-right: .3em;
+    color: var(--mute);
+    /* scale() keeps the heading's line box, so the "#" stays on its line */
+    transform: scale(.75);
+    transform-origin: right center;
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity .15s;
+    pointer-events: none;
+  }
+
+  article :is(h2, h3, h4):hover::before {
+    opacity: 1;
+  }
+
+  /* A section divider: drawn as a line over a transparent border, so the intro can grow it */
+  .rule-b {
+    position: relative;
+    border-bottom: 1px solid transparent;
+  }
+
+  .rule-b::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--frame);
+    transform-origin: left;
+    pointer-events: none;
+  }
+}
+
+/* The theme switch animates its own circle (see HeaderTools.vue), not the default crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Keyframes, not a transition: color mode disables transitions while it swaps the theme.
+   .animated is only set by a click, so the first load doesn't play it. */
+.crescent-shadow {
+  transform: translate(8px, -8px);
+}
+
+.dark .crescent-shadow {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animated .crescent-shadow {
+    animation: crescent-out .45s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .dark .animated .crescent-shadow {
+    animation: crescent-in .55s cubic-bezier(.34, 1.4, .64, 1);
+  }
+}
+
+@keyframes crescent-in {
+  from { transform: translate(8px, -8px); }
+}
+
+@keyframes crescent-out {
+  from { transform: none; }
+}
+
+/* Intro: the corner marks land, the frame draws itself from them, the section dividers
+   follow from top to bottom, then the content fades in */
+@media (prefers-reduced-motion: no-preference) {
+  .intro > .intro-corner {
+    animation: intro-corner .35s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .intro > .intro-x {
+    animation: intro-x .6s cubic-bezier(.65, 0, .35, 1) .25s both;
+  }
+
+  .intro > .intro-y {
+    animation: intro-y .6s cubic-bezier(.65, 0, .35, 1) .25s both;
+  }
+
+  /* The header is divider 0, then each section of the page in order */
+  .intro-body > :nth-child(1) { --i: 1; }
+  .intro-body > :nth-child(2) { --i: 2; }
+  .intro-body > :nth-child(3) { --i: 3; }
+  .intro-body > :nth-child(4) { --i: 4; }
+  .intro-body > :nth-child(5) { --i: 5; }
+  .intro-body > :nth-child(n + 6) { --i: 6; }
+
+  .intro .rule-b::after {
+    animation: intro-x .5s cubic-bezier(.65, 0, .35, 1) calc(.55s + var(--i, 0) * 70ms) both;
+  }
+
+  /* The dividers stay put while what they hold fades in */
+  .intro > :not(.intro-line, .intro-corner, .intro-body, .rule-b),
+  .intro .rule-b > *,
+  .intro .toc-rail {
+    animation: intro-fade .5s ease-out .85s both;
+  }
+}
+
+@keyframes intro-corner {
+  from { opacity: 0; transform: scale(.4); }
+}
+
+@keyframes intro-x {
+  from { transform: scaleX(0); }
+}
+
+@keyframes intro-y {
+  from { transform: scaleY(0); }
+}
+
+@keyframes intro-fade {
+  from { opacity: 0; transform: translateY(4px); }
 }

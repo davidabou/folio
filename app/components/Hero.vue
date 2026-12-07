@@ -1,7 +1,7 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   title: string
-  subtitle?: string
+  eclipse?: boolean
 }>()
 
 const slots = defineSlots<{
@@ -11,19 +11,19 @@ const slots = defineSlots<{
 </script>
 
 <template>
-  <section class="relative flex flex-col items-start gap-4 sm:flex-row lg:block">
-    <div class="space-y-4">
-      <h1 class="text-3xl font-medium">
+  <section class="rule-b flex flex-wrap">
+    <div class="flex flex-[1_1_340px] flex-col gap-3.5 px-5 pt-10 pb-9">
+      <h1 class="page-title">
         {{ title }}
       </h1>
-      <p v-if="props.subtitle || !!slots.subtitle">
-        <slot name="subtitle" mdc-unwrap="p">
-          {{ subtitle }}
-        </slot>
+      <p v-if="slots.subtitle">
+        <slot name="subtitle" mdc-unwrap="p" />
       </p>
-      <p v-if="!!slots.default" class="text-base text-muted">
+      <p v-if="slots.default" class="text-sm text-mute">
         <slot mdc-unwrap="p" />
       </p>
     </div>
+
+    <NextEclipse v-if="eclipse" />
   </section>
 </template>

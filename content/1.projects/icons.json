@@ -1,0 +1,10 @@
+{
+  "name": "CodeX Icons Extended",
+  "description": "An open icon set, now the official CodeX source on Iconify",
+  "url": "https://icons.abou.dev",
+  "github": "https://github.com/davidabou/icons",
+  "screenshotUrl": "/images/projects/icons.png",
+  "date": "2026-11-07",
+  "featured": true,
+  "tags": ["svg", "iconify", "nuxt", "open-source"]
+}

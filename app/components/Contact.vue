@@ -1,30 +1,26 @@
+<script setup lang="ts">
+const links = [
+  { label: 'Email', to: 'mailto:hey@abou.dev' },
+  { label: 'GitHub', to: 'https://github.com/davidabou' },
+  { label: 'Book a call', to: 'https://cal.com/david-abou/30min' },
+  { label: 'LinkedIn', to: 'https://linkedin.com/in/david-abou24' }
+]
+</script>
+
 <template>
-  <section class="relative flex flex-col items-start gap-4 sm:flex-row lg:block">
-    <SectionHeading symbol="α" label="Contact">
-      <template #right>
-        <div class="flex items-center -mx-3">
-          <UButton
-            to="mailto:hey@abou.dev"
-            target="_blank"
-            icon="i-codex-mail"
-          />
-          <UButton
-            to="https://github.com/davidabou"
-            target="_blank"
-            icon="i-prime-github"
-          />
-          <UButton
-            to="https://cal.com/david-abou/30min"
-            target="_blank"
-            icon="i-codex-phone"
-          />
-          <UButton
-            to="https://linkedin.com/in/david-abou24"
-            target="_blank"
-            icon="i-codex-linkedin"
-          />
-        </div>
-      </template>
-    </SectionHeading>
+  <section class="rule-b">
+    <SectionHeading label="Contact" />
+
+    <div class="mono grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+      <NuxtLink
+        v-for="link in links"
+        :key="link.label"
+        :to="link.to"
+        :target="link.to.startsWith('http') ? '_blank' : undefined"
+        class="link border-r border-rule px-5 py-4 last:border-r-0"
+      >
+        {{ link.label }} <span class="arrow">&nearr;</span>
+      </NuxtLink>
+    </div>
   </section>
 </template>

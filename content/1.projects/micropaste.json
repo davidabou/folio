@@ -1,10 +1,10 @@
 {
   "name": "Micropaste",
-  "category": "",
-  "description": "A visual clipboard library for Windows — a far better Win+V, with search, pins and previews.",
+  "description": "A far better Win+V.",
   "url": "https://micropaste.abou.dev",
-  "screenshotUrl": "/projects/micropaste.png",
-  "release": "2026",
-  "date": "",
-  "tags": ["Tauri", "Nuxt", "TypeScript"]
+  "github": "https://github.com/davidabou/micropaste",
+  "screenshotUrl": "/images/projects/micropaste.png",
+  "date": "2026-10-11",
+  "featured": true,
+  "tags": ["tauri", "nuxt", "typescript", "open-source", "windows"]
 }

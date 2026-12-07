@@ -1,0 +1,9 @@
+{
+  "name": "Pigeon REST",
+  "description": "A lightweight alternative to Postman.",
+  "url": "https://pigeon.abou.dev",
+  "github": "https://github.com/davidabou/pigeon-rest",
+  "screenshotUrl": "/images/projects/pigeon.png",
+  "date": "2026-02-06",
+  "tags": ["nuxt", "typescript", "open-source"]
+}
