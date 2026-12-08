@@ -1,6 +1,5 @@
 <script setup lang="ts">
 // Animated corona of a total solar eclipse, drawn with a WebGL fragment shader.
-// Colours follow the theme tokens: the corona is --ink, the Moon is --rule.
 const props = withDefaults(defineProps<{ moonRadius?: number }>(), { moonRadius: 24 })
 const emit = defineEmits<{ unsupported: [] }>()
 
@@ -102,8 +101,6 @@ void main() {
 }
 `
 
-// Theme tokens can be in any CSS colour syntax (they are oklch), so the browser converts them:
-// a pixel painted on a 1×1 canvas reads back as sRGB
 let probe: CanvasRenderingContext2D | undefined
 const parseColor = (value: string): [number, number, number] => {
   probe ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
@@ -193,7 +190,6 @@ onMounted(() => {
   })
   resizer.observe(el)
 
-  // Theme toggles swap the class on <html>
   const themer = new MutationObserver(() => {
     setColors()
     draw()

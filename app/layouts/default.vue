@@ -1,8 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
 
-// The frame is drawn with four lines laid over a transparent border, so each side can grow
-// from its corner, clockwise: top from the left, right from the top, and so on
 const sides = [
   'intro-x -inset-x-px -top-px h-px origin-left',
   'intro-y -inset-y-px -right-px w-px origin-top',
@@ -25,11 +23,10 @@ onMounted(() => setTimeout(() => { intro.value = false }, 1800))
         <HeaderTools />
       </div>
 
-      <!-- Each page's root carries .intro-body, so its sections take their turn in the intro -->
       <slot />
 
       <footer class="mono flex flex-wrap text-mute">
-        <span class="flex-1 px-5 py-3.5">&copy; {{ new Date().getFullYear() }} David Abou</span>
+        <span class="flex-1 px-5 py-3.5">&copy; {{ new Date().getFullYear() }}</span>
         <MoonPhase />
       </footer>
 
