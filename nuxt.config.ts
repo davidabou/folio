@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ['@nuxt/content', '@nuxt/image', '@nuxt/ui', 'nuxt-studio', 'motion-v/nuxt'],
   css: ['@/assets/css/main.css'],

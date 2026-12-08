@@ -8,9 +8,23 @@ export default defineAppConfig({
         content: 'mono h-auto rounded-none bg-paper px-1.5 py-1 text-[10px] text-ink shadow-none ring-frame'
       }
     },
+    // Neutral link buttons fill a cell of the site's grid. These classes come after the theme's
+    // and its size variants, so they win; the theme still brings the mute to ink hover
     button: {
+      compoundVariants: [
+        {
+          color: 'neutral',
+          variant: 'link',
+          class: {
+            base: 'mono rounded-none gap-1.5 px-4 py-3 text-[11px] font-normal outline-acc focus-visible:outline-1 focus-visible:-outline-offset-1',
+            leadingIcon: 'size-3'
+          }
+        },
+        { color: 'neutral', variant: 'link', active: true, class: 'bg-acc/8 text-acc hover:text-acc' }
+      ],
       defaultVariants: {
-        variant: 'ghost'
+        color: 'neutral',
+        variant: 'link'
       }
     },
     // Heading anchors would hang outside the frame, so they stay hidden

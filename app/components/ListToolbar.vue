@@ -49,39 +49,27 @@ function clear() {
     <span class="mono flex items-center px-4 text-mute tabular-nums" aria-live="polite">
       {{ shown === total ? total : `${shown} / ${total}` }}
     </span>
-    <button
-      v-if="filtering"
-      type="button"
-      class="mono flex items-center gap-1.5 px-4 py-3 text-mute hover:text-ink"
-      @click="clear"
-    >
-      <UIcon name="i-lucide-x" class="size-3" />
-      Clear
-    </button>
-    <button
+    <UButton v-if="filtering" icon="i-lucide-x" label="Clear" @click="clear" />
+    <UButton
       v-for="option in sorts"
       :key="option.key"
-      type="button"
-      class="mono border-l border-rule px-4 py-3"
-      :class="sort === option.key ? 'bg-acc/8 text-acc' : 'text-mute hover:text-ink'"
+      :label="option.label"
+      :active="sort === option.key"
       :aria-pressed="sort === option.key"
+      class="border-l border-rule"
       @click="sort = option.key"
-    >
-      {{ option.label }}
-    </button>
+    />
   </div>
 
-  <div v-if="tags.length" class="mono col-span-full flex flex-wrap gap-x-4 gap-y-1 border-b border-rule px-5 py-3 tracking-[.02em] normal-case">
-    <button
+  <div v-if="tags.length" class="col-span-full flex flex-wrap gap-x-4 gap-y-1 border-b border-rule px-5 py-3">
+    <UButton
       v-for="tag in tags"
       :key="tag"
-      type="button"
-      class="-mx-1.5 px-1.5"
-      :class="selected.includes(tag) ? 'bg-acc/8 text-acc' : 'text-mute hover:text-ink'"
+      :label="`#${tag}`"
+      :active="selected.includes(tag)"
       :aria-pressed="selected.includes(tag)"
+      class="-mx-1.5 px-1.5 py-0 tracking-[.02em] normal-case"
       @click="toggle(tag)"
-    >
-      #{{ tag }}
-    </button>
+    />
   </div>
 </template>

@@ -70,7 +70,7 @@ const go = (id: string) => {
       </span>
       <span class="flex items-center justify-between gap-3 py-2.5 pr-5 text-sm leading-5" :class="item.number ? 'pl-5' : 'pl-9'">
         {{ item.text }}
-        <span class="arrow text-mute opacity-0 transition-opacity group-hover:text-acc group-hover:opacity-100" aria-hidden="true">&darr;</span>
+        <span class="glyph text-mute opacity-0 transition-opacity group-hover:text-acc group-hover:opacity-100" aria-hidden="true">&darr;</span>
       </span>
     </a>
   </nav>

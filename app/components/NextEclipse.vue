@@ -79,7 +79,7 @@ const eclipse = computed(() => {
         />
         <UTooltip text="Point of greatest eclipse">
           <NuxtLink :to="eclipse.map" target="_blank" class="link self-start text-mute hover:text-acc">
-            {{ eclipse.coords }} <span class="arrow">&nearr;</span>
+            {{ eclipse.coords }} <span class="glyph">&nearr;</span>
           </NuxtLink>
         </UTooltip>
       </div>

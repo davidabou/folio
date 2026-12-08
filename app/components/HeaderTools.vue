@@ -36,7 +36,7 @@ const themeLabel = computed(() => {
   return colorMode.value === 'dark' ? 'Light mode' : 'Dark mode'
 })
 
-const toolClass = 'h-11 w-12 justify-center rounded-none border-l border-rule text-mute hover:bg-transparent hover:text-acc'
+const toolClass = 'h-11 w-12 justify-center border-l border-rule hover:text-acc'
 </script>
 
 <template>
@@ -44,7 +44,6 @@ const toolClass = 'h-11 w-12 justify-center rounded-none border-l border-rule te
     <UTooltip :text="soundLabel">
       <UButton
         :icon="sound.enabled.value ? 'i-lucide-volume-2' : 'i-lucide-volume-x'"
-        color="neutral"
         :aria-label="soundLabel"
         :class="toolClass"
         :ui="{ leadingIcon: 'size-3.5' }"
@@ -54,7 +53,6 @@ const toolClass = 'h-11 w-12 justify-center rounded-none border-l border-rule te
 
     <UTooltip :text="themeLabel">
       <UButton
-        color="neutral"
         :aria-label="themeLabel"
         :class="toolClass"
         @click="toggleTheme"

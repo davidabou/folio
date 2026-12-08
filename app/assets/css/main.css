@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@source "../../../content";
+
 @theme {
   --font-sans: 'Allo', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
@@ -52,76 +54,43 @@ body {
   }
 }
 
-@layer components {
-  .mono {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
+@utility link {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: .5px;
+  text-underline-offset: 4px;
+}
 
-  .link {
-    text-decoration: underline dotted;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-    text-decoration-thickness: .5px;
-    text-underline-offset: 4px;
-  }
+/* A symbol (arrow, cross…) in the sans font; inline-block keeps it out of its link's underline */
+@utility glyph {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-variation-settings: "ROND" 0;
+}
 
-  /* inline-block keeps the arrow out of its link's underline */
-  .arrow {
-    display: inline-block;
-    font-family: var(--font-sans);
-    font-variation-settings: "ROND" 0;
-  }
+@utility page-title {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
 
-  .page-title {
-    font-size: 34px;
-    font-weight: 500;
-    letter-spacing: -.02em;
-  }
-
-  .serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 18px;
-  }
+@utility serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
 
   /* In a writing, the serif follows the paragraph's size, a touch bigger since Instrument Serif runs small */
-  article .serif {
+  article & {
     font-size: 1.15em;
   }
+}
 
-  /* A writing's headings show a "#" on hover, hung in the left gutter so the text doesn't move */
-  article :is(h2, h3, h4) {
-    position: relative;
-  }
+/* A section divider: drawn as a line over a transparent border, so the intro can grow it */
+@utility rule-b {
+  position: relative;
+  border-bottom: 1px solid transparent;
 
-  article :is(h2, h3, h4)::before {
-    content: "#";
-    position: absolute;
-    right: 100%;
-    padding-right: .3em;
-    color: var(--mute);
-    /* scale() keeps the heading's line box, so the "#" stays on its line */
-    transform: scale(.75);
-    transform-origin: right center;
-    font-weight: 400;
-    opacity: 0;
-    transition: opacity .15s;
-    pointer-events: none;
-  }
-
-  article :is(h2, h3, h4):hover::before {
-    opacity: 1;
-  }
-
-  /* A section divider: drawn as a line over a transparent border, so the intro can grow it */
-  .rule-b {
-    position: relative;
-    border-bottom: 1px solid transparent;
-  }
-
-  .rule-b::after {
+  &::after {
     content: "";
     position: absolute;
     inset-inline: 0;
@@ -133,15 +102,54 @@ body {
   }
 }
 
-/* The theme switch animates its own circle (see HeaderTools.vue), not the default crossfade */
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  article :is(h2, h3, h4) {
+    position: relative;
+  }
+
+  article :is(h2, h3, h4)::before {
+    content: "#";
+    position: absolute;
+    right: 100%;
+    padding-right: .3em;
+    color: var(--mute);
+    transform: scale(.75);
+    transform-origin: right center;
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity .15s;
+    pointer-events: none;
+  }
+
+  article :is(h2, h3, h4):hover::before {
+    opacity: 1;
+  }
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* Keyframes, not a transition: color mode disables transitions while it swaps the theme.
-   .animated is only set by a click, so the first load doesn't play it. */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open],
+  .lightbox[open]::backdrop {
+    animation: fade-in .15s ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
 .crescent-shadow {
   transform: translate(8px, -8px);
 }
@@ -168,8 +176,6 @@ body {
   from { transform: none; }
 }
 
-/* Intro: the corner marks land, the frame draws itself from them, the section dividers
-   follow from top to bottom, then the content fades in */
 @media (prefers-reduced-motion: no-preference) {
   .intro > .intro-corner {
     animation: intro-corner .35s cubic-bezier(.2, .8, .2, 1) both;
@@ -183,7 +189,6 @@ body {
     animation: intro-y .6s cubic-bezier(.65, 0, .35, 1) .25s both;
   }
 
-  /* The header is divider 0, then each section of the page in order */
   .intro-body > :nth-child(1) { --i: 1; }
   .intro-body > :nth-child(2) { --i: 2; }
   .intro-body > :nth-child(3) { --i: 3; }
@@ -195,7 +200,6 @@ body {
     animation: intro-x .5s cubic-bezier(.65, 0, .35, 1) calc(.55s + var(--i, 0) * 70ms) both;
   }
 
-  /* The dividers stay put while what they hold fades in */
   .intro > :not(.intro-line, .intro-corner, .intro-body, .rule-b),
   .intro .rule-b > *,
   .intro .toc-rail {
