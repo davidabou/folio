@@ -19,7 +19,7 @@ const links = [
         :target="link.to.startsWith('http') ? '_blank' : undefined"
         class="link border-r border-rule px-5 py-4 last:border-r-0"
       >
-        {{ link.label }} <span class="arrow">&nearr;</span>
+        {{ link.label }} <span class="glyph">&nearr;</span>
       </NuxtLink>
     </div>
   </section>

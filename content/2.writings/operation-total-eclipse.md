@@ -26,7 +26,8 @@ The next day is D-day. We drive to [Zaragoza](https://en.wikipedia.org/wiki/Zara
 
 ## La Salineta
 
-Our spot: [La Salineta](https://www.google.com/maps/search/?api=1&query=La+Salineta+Bujaraloz), a salt lagoon near [Bujaraloz](https://en.wikipedia.org/wiki/Bujaraloz), right in the middle of the [Monegros desert](https://en.wikipedia.org/wiki/Monegros). A really nice place, flat as far as the eye can see, which is ideal when you know the Sun will only be 5 or 6° above the horizon at totality. The one downside: a blazing sun… that was about to become [a shadow of its former self]{.serif}.
+Our spot: [La Salineta](https://www.google.com/maps/search/?api=1&query=La+Salineta+Bujaraloz), a salt lagoon near [Bujaraloz](https://en.wikipedia.org/wiki/Bujaraloz), right in the middle of the :peek[Monegros desert]{alt="Sus" href="https://en.wikipedia.org/wiki/Monegros" image="/images/writings/sus.gif"}
+. A really nice place, flat as far as the eye can see, which is ideal when you know the Sun will only be 5 or 6° above the horizon at totality. The one downside: a blazing sun… that was about to become [a shadow of its former self]{.serif}.
 
 Several cars were already set up when we arrived, with a pretty family vibe. We got chatting with a French family and an American family.
 
@@ -36,10 +37,35 @@ Around 19:35, the Moon starts nibbling at the edge of the solar disc. The Sun is
 
 Glasses on, I check every five minutes how far the Moon has crept towards [syzygy](https://en.wikipedia.org/wiki/Syzygy_(astronomy)), to soak up every stage, the crescent of Sun getting thinner and thinner… until 20:29.
 
+::photos
+---
+items:
+  - src: /images/writings/sun-gazing.webp
+    alt: Looking up at the Sun through eclipse glasses at La Salineta
+    caption: Glasses on
+  - src: /images/writings/crescent-sun.webp
+    alt: The Sun reduced to a crescent through the eclipse glasses
+    caption: The crescent
+---
+::
+
 Time to take the glasses off.
 
 ## Totality
 
 It's beautiful. The heavy heat fades away, and a pleasant little breeze picks up. And the Sun… what can I say. I think the first thought that crossed my mind was: [“It's enormous.”]{.serif}
+
+::photos
+---
+items:
+  - src: /images/writings/total-eclipse.webp
+    alt: The totally eclipsed Sun, low over the Monegros desert
+    caption: Totality
+  - src: /images/writings/its-enormous.webp
+    alt: A selfie in the sudden dusk of totality
+    caption: Dusk at 20:29
+start: 3
+---
+::
 
 When you think about it, we rarely look at the Sun in the sky, and for a very good reason: it's far too bright to look at. But because of that, we only have an idea of what the Sun looks like, rather than really knowing it. The best way to see the Sun with the naked eye might just be during totality…

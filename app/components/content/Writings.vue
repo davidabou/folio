@@ -62,7 +62,7 @@ const shown = computed(() => featured ? writings.value ?? [] : filtered.value)
     </div>
 
     <NuxtLink v-if="featured" to="/writings" class="mono block py-4 pr-5 pl-19">
-      All writings <span class="arrow">&rarr;</span>
+      All writings <span class="glyph">&rarr;</span>
     </NuxtLink>
   </section>
 </template>

@@ -1,4 +1,4 @@
-import { useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from 'motion-v'
+import { useMotionValue, useReducedMotion, useSpring } from 'motion-v'
 
 export function useCursorFollow(container: Ref<HTMLElement | undefined>) {
   const reducedMotion = useReducedMotion()
@@ -10,11 +10,7 @@ export function useCursorFollow(container: Ref<HTMLElement | undefined>) {
   const x = useSpring(mouseX, follow)
   const y = useSpring(mouseY, follow)
 
-  const velocityX = useVelocity(x)
-  const tilt = useTransform(velocityX, [-2000, 2000], [-15, 15])
-  const rotate = useSpring(tilt, { stiffness: 90, damping: 21 })
-
-  const style = computed(() => reducedMotion.value ? { x: mouseX, y: mouseY } : { x, y, rotate })
+  const style = computed(() => reducedMotion.value ? { x: mouseX, y: mouseY } : { x, y })
 
   function move(e: MouseEvent) {
     const rect = container.value!.getBoundingClientRect()
