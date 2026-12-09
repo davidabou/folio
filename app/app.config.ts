@@ -20,7 +20,12 @@ export default defineAppConfig({
             leadingIcon: 'size-3'
           }
         },
-        { color: 'neutral', variant: 'link', active: true, class: 'bg-acc/8 text-acc hover:text-acc' }
+        {
+          color: 'neutral',
+          variant: 'link',
+          active: true,
+          class: 'bg-acc/8 text-acc hover:text-acc'
+        }
       ],
       defaultVariants: {
         color: 'neutral',
@@ -30,18 +35,33 @@ export default defineAppConfig({
     // Heading anchors would hang outside the frame, so they stay hidden
     prose: {
       p: { base: 'text-sm leading-6' },
-      h2: { slots: { base: 'mt-10 mb-4 scroll-mt-8 text-lg font-medium tracking-[-.01em] lg:scroll-mt-8', leading: 'lg:hidden' } },
-      h3: { slots: { base: 'mt-8 mb-3 scroll-mt-8 text-base font-medium lg:scroll-mt-8', leading: 'lg:hidden' } },
-      h4: { slots: { base: 'mt-6 mb-2 scroll-mt-8 text-base font-medium lg:scroll-mt-8', leading: 'lg:hidden' } },
+      h2: {
+        slots: { base: 'mt-10 mb-4 scroll-mt-8 text-lg font-medium tracking-[-.01em] lg:scroll-mt-8', leading: 'lg:hidden' }
+      },
+      h3: {
+        slots: { base: 'mt-8 mb-3 scroll-mt-8 text-base font-medium lg:scroll-mt-8', leading: 'lg:hidden' }
+      },
+      h4: {
+        slots: { base: 'mt-6 mb-2 scroll-mt-8 text-base font-medium lg:scroll-mt-8', leading: 'lg:hidden' }
+      },
       a: { base: 'link border-b-0 font-normal text-ink hover:text-acc' },
       li: { base: 'text-sm leading-6' },
       ul: { base: 'marker:text-inherit' },
       ol: { base: 'marker:text-inherit' },
       blockquote: { base: 'border-s border-frame' },
       hr: { base: '-mx-5 my-10 border-rule' },
-      img: { slots: { base: 'rounded-none border border-rule', zoomedImage: 'rounded-none' } },
-      code: { base: 'rounded-none px-1 py-0 text-[.9em]', variants: { color: { neutral: 'border-rule bg-rule/50 text-ink' } } },
-      pre: { slots: { base: 'rounded-none border-rule bg-rule/40', header: 'rounded-none border-rule' } }
+      img: {
+        slots: { base: 'rounded-none border border-rule', zoomedImage: 'rounded-none' }
+      },
+      code: {
+        base: 'rounded-none px-1 py-0 text-[.9em]',
+        variants: {
+          color: { neutral: 'border-rule bg-rule/50 text-ink' }
+        }
+      },
+      pre: {
+        slots: { base: 'rounded-none border-rule bg-rule/40', header: 'rounded-none border-rule' }
+      }
     }
   }
 })

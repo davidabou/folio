@@ -1,6 +1,13 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@nuxt/image', '@nuxt/ui', 'nuxt-studio', 'motion-v/nuxt'],
-  css: ['@/assets/css/main.css'],
+  modules: [
+    '@nuxt/content',
+    '@nuxt/eslint',
+    '@nuxt/image',
+    '@nuxt/ui',
+    'nuxt-studio',
+    'motion-v/nuxt'
+  ],
+  devtools: { enabled: true },
   app: {
     head: {
       link: [
@@ -10,18 +17,25 @@ export default defineNuxtConfig({
       ]
     }
   },
+  css: ['@/assets/css/main.css'],
+  content: {
+    experimental: { sqliteConnector: 'bun' }
+  },
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  eslint: {
+    config: {
+      stylistic: { commaDangle: 'never', braceStyle: '1tbs' }
+    }
+  },
   fonts: {
     families: [
       {
         name: 'Allo',
         provider: 'npm',
-        providerOptions: { npm: { package: 'allo-font', file: 'allo.css' } }
+        providerOptions: {
+          npm: { package: 'allo-font', file: 'allo.css' }
+        }
       }
     ]
-  },
-  content: {
-    experimental: { sqliteConnector: 'bun' }
   }
 })

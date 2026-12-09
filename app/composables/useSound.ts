@@ -32,7 +32,11 @@ function scratch(audio: AudioContext, t: number, filter: BiquadFilterType, frequ
 }
 
 export function useSound() {
-  const cookie = useCookie<boolean>('sound', { default: () => true, maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const cookie = useCookie<boolean>('sound', {
+    default: () => true,
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: 'lax'
+  })
   const enabled = useState('sound', () => cookie.value)
 
   function context() {

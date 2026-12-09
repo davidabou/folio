@@ -7,7 +7,9 @@
     "dev": "bun --bun nuxt dev",
     "generate": "bun --bun nuxt generate",
     "preview": "bun --bun nuxt preview",
-    "postinstall": "bun --bun nuxt prepare"
+    "postinstall": "bun --bun nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
@@ -19,8 +21,12 @@
     "nuxt": "^4.7.1",
     "nuxt-studio": "1.8.2",
     "tailwindcss": "^4",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.16.0"
   }
 }

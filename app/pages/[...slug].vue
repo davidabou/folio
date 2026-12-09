@@ -21,12 +21,22 @@ useSeoMeta({
 </script>
 
 <template>
-  <!-- relative: the contents hang in the left margin on wide screens -->
-  <article v-if="page && isWriting" class="intro-body relative">
+  <article
+    v-if="page && isWriting"
+    class="intro-body relative"
+  >
     <WritingHeader :page="page" />
     <Toc :page="page" />
-    <ContentRenderer v-if="hasBody" :value="page" class="rule-b px-5 py-4" />
+    <ContentRenderer
+      v-if="hasBody"
+      :value="page"
+      class="rule-b px-5 py-4"
+    />
   </article>
 
-  <ContentRenderer v-else-if="page" :value="page" class="intro-body" />
+  <ContentRenderer
+    v-else-if="page"
+    :value="page"
+    class="intro-body"
+  />
 </template>

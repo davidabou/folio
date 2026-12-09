@@ -7,7 +7,9 @@ const { featured = false } = defineProps<{
 
 const { data: projects } = await useAsyncData(featured ? 'projects-featured' : 'projects', () => {
   const query = queryCollection('projects')
-  return (featured ? query.where('featured', '=', true) : query).order('date', 'DESC').order('stem', 'ASC').all()
+  return (featured
+    ? query.where('featured', '=', true)
+    : query).order('date', 'DESC').order('stem', 'ASC').all()
 })
 
 const NuxtLink = resolveComponent('NuxtLink')
@@ -16,7 +18,9 @@ const { search, sort, selectedTags, allTags, shown: filtered } = useListFilter(p
   text: p => [p.name, p.description],
   name: p => p.name
 })
-const shown = computed(() => featured ? projects.value ?? [] : filtered.value)
+const shown = computed(() => featured
+  ? projects.value ?? []
+  : filtered.value)
 
 const href = (project: { url?: string, github?: string }) => project.url || project.github
 
@@ -27,8 +31,14 @@ const active = ref<string | null>(null)
 const { style: follow, reducedMotion, move: onMove, snap } = useCursorFollow(container)
 
 // The same curves as the intro: the frame eases in like its corner marks, and resizes like its lines draw
-const appear = { duration: 0.2, ease: [0.2, 0.8, 0.2, 1] } as const
-const resize = { duration: 0.3, ease: [0.65, 0, 0.35, 1] } as const
+const appear = {
+  duration: 0.2,
+  ease: [0.2, 0.8, 0.2, 1]
+} as const
+const resize = {
+  duration: 0.3,
+  ease: [0.65, 0, 0.35, 1]
+} as const
 
 const hasPreview = computed(() =>
   !!projects.value?.find(p => p.name === active.value)?.screenshotUrl
@@ -66,7 +76,10 @@ function onEnter(name: string, e: MouseEvent) {
 
 <template>
   <section class="rule-b">
-    <SectionHeading v-if="featured" label="Projects" />
+    <SectionHeading
+      v-if="featured"
+      label="Projects"
+    />
 
     <!-- Rows share the outer grid's tracks through subgrid, so the auto columns fit their widest cell -->
     <div
@@ -84,9 +97,17 @@ function onEnter(name: string, e: MouseEvent) {
         label="Search projects"
       />
 
-      <ListHead v-if="!featured" :columns="['No.', 'Part', 'Rel.', 'Ref.']" />
+      <ListHead
+        v-if="!featured"
+        :columns="['No.', 'Part', 'Rel.', 'Ref.']"
+      />
 
-      <div ref="container" class="relative z-10 col-span-full grid grid-cols-subgrid" @mousemove="onMove" @mouseleave="active = null">
+      <div
+        ref="container"
+        class="relative z-10 col-span-full grid grid-cols-subgrid"
+        @mousemove="onMove"
+        @mouseleave="active = null"
+      >
         <component
           :is="href(project) ? NuxtLink : 'div'"
           v-for="(project, index) in shown"
@@ -108,7 +129,10 @@ function onEnter(name: string, e: MouseEvent) {
             <span class="text-sm text-mute">{{ project.description }}</span>
           </span>
 
-          <span v-if="!featured" class="mono hidden border-l border-rule pt-4 pr-5 pl-4 text-nowrap text-mute sm:block">
+          <span
+            v-if="!featured"
+            class="mono hidden border-l border-rule pt-4 pr-5 pl-4 text-nowrap text-mute sm:block"
+          >
             <NuxtTime
               v-if="project.date"
               :datetime="project.date"
@@ -144,7 +168,10 @@ function onEnter(name: string, e: MouseEvent) {
               <FrameCorners />
               <!-- Clips the screenshots but not the corner marks, which hang outside the frame -->
               <div class="absolute inset-0 overflow-hidden">
-                <template v-for="project in projects" :key="project.name">
+                <template
+                  v-for="project in projects"
+                  :key="project.name"
+                >
                   <!-- The incoming screenshot fades in on top of the outgoing ones, which only go once
                        it's covered: fading both at once would let the page show through -->
                   <motion.div
@@ -173,7 +200,11 @@ function onEnter(name: string, e: MouseEvent) {
       </div>
     </div>
 
-    <NuxtLink v-if="featured" to="/projects" class="mono block py-4 pr-5 pl-19">
+    <NuxtLink
+      v-if="featured"
+      to="/projects"
+      class="mono block py-4 pr-5 pl-19"
+    >
       All projects <span class="glyph">&rarr;</span>
     </NuxtLink>
   </section>

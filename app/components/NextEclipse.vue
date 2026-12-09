@@ -5,8 +5,11 @@ import { NextGlobalSolarEclipse, SearchGlobalSolarEclipse } from 'astronomy-engi
 const MOON_R = 24
 const GLOW_R = 36
 
-const coordinate = (value: number, positive: string, negative: string) =>
-  `${Math.abs(value).toFixed(1)}°${value >= 0 ? positive : negative}`
+function coordinate(value: number, positive: string, negative: string) {
+  return `${Math.abs(value).toFixed(1)}°${value >= 0
+    ? positive
+    : negative}`
+}
 
 const now = useNow()
 const noWebgl = ref(false)
@@ -15,7 +18,12 @@ const noWebgl = ref(false)
 const peakTime = ref<string>()
 
 onMounted(() => {
-  peakTime.value = new Intl.DateTimeFormat('en', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' })
+  peakTime.value = new Intl.DateTimeFormat('en', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZoneName: 'short'
+  })
     .format(eclipse.value.peak)
 })
 
@@ -53,17 +61,48 @@ const eclipse = computed(() => {
     <!-- Beside the intro the panel is taken out of the flow, so the text sets the hero's height
          and the corona fills whatever room the info rows leave -->
     <div class="flex flex-col min-[558px]:absolute min-[558px]:inset-0">
-      <div class="relative grid min-h-0 flex-1 place-items-center overflow-hidden py-6 min-[558px]:py-0" role="img" aria-label="Total solar eclipse at maximum">
-        <EclipseCorona :moon-radius="MOON_R" @unsupported="noWebgl = true" />
-        <svg v-if="noWebgl" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
+      <div
+        class="relative grid min-h-0 flex-1 place-items-center overflow-hidden py-6 min-[558px]:py-0"
+        role="img"
+        aria-label="Total solar eclipse at maximum"
+      >
+        <EclipseCorona
+          :moon-radius="MOON_R"
+          @unsupported="noWebgl = true"
+        />
+        <svg
+          v-if="noWebgl"
+          width="80"
+          height="80"
+          viewBox="0 0 80 80"
+          aria-hidden="true"
+        >
           <defs>
             <radialGradient id="eclipse-glow">
-              <stop :offset="MOON_R / GLOW_R" stop-color="var(--ink)" stop-opacity=".3" />
-              <stop offset="1" stop-color="var(--ink)" stop-opacity="0" />
+              <stop
+                :offset="MOON_R / GLOW_R"
+                stop-color="var(--ink)"
+                stop-opacity=".3"
+              />
+              <stop
+                offset="1"
+                stop-color="var(--ink)"
+                stop-opacity="0"
+              />
             </radialGradient>
           </defs>
-          <circle cx="40" cy="40" :r="GLOW_R" fill="url(#eclipse-glow)" />
-          <circle cx="40" cy="40" :r="MOON_R" fill="var(--rule)" />
+          <circle
+            cx="40"
+            cy="40"
+            :r="GLOW_R"
+            fill="url(#eclipse-glow)"
+          />
+          <circle
+            cx="40"
+            cy="40"
+            :r="MOON_R"
+            fill="var(--rule)"
+          />
         </svg>
       </div>
       <div class="mono flex flex-col gap-1 border-t border-rule px-4 py-2.5">
@@ -78,7 +117,11 @@ const eclipse = computed(() => {
           :title="peakTime"
         />
         <UTooltip text="Point of greatest eclipse">
-          <NuxtLink :to="eclipse.map" target="_blank" class="link self-start text-mute hover:text-acc">
+          <NuxtLink
+            :to="eclipse.map"
+            target="_blank"
+            class="link self-start text-mute hover:text-acc"
+          >
             {{ eclipse.coords }} <span class="glyph">&nearr;</span>
           </NuxtLink>
         </UTooltip>

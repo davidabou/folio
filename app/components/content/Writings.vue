@@ -5,19 +5,26 @@ const { featured = false } = defineProps<{
 
 const { data: writings } = await useAsyncData(`writings:${featured ? 'featured' : 'all'}`, () => {
   const query = queryCollection('writings')
-  return (featured ? query.where('featured', '=', true) : query).order('date', 'DESC').all()
+  return (featured
+    ? query.where('featured', '=', true)
+    : query).order('date', 'DESC').all()
 })
 
 const { search, sort, selectedTags, allTags, shown: filtered } = useListFilter(writings, {
   text: w => [w.title, w.description],
   name: w => w.title
 })
-const shown = computed(() => featured ? writings.value ?? [] : filtered.value)
+const shown = computed(() => featured
+  ? writings.value ?? []
+  : filtered.value)
 </script>
 
 <template>
   <section class="rule-b">
-    <SectionHeading v-if="featured" label="Writings" />
+    <SectionHeading
+      v-if="featured"
+      label="Writings"
+    />
 
     <!-- Rows share the outer grid's tracks through subgrid, so the date column fits its widest cell -->
     <div class="grid grid-cols-[3.5rem_minmax(0,1fr)_auto]">
@@ -32,7 +39,10 @@ const shown = computed(() => featured ? writings.value ?? [] : filtered.value)
         label="Search writings"
       />
 
-      <ListHead v-if="!featured" :columns="['No.', 'Title', 'Date']" />
+      <ListHead
+        v-if="!featured"
+        :columns="['No.', 'Title', 'Date']"
+      />
 
       <NuxtLink
         v-for="(writing, index) in shown"
@@ -61,7 +71,11 @@ const shown = computed(() => featured ? writings.value ?? [] : filtered.value)
       </NuxtLink>
     </div>
 
-    <NuxtLink v-if="featured" to="/writings" class="mono block py-4 pr-5 pl-19">
+    <NuxtLink
+      v-if="featured"
+      to="/writings"
+      class="mono block py-4 pr-5 pl-19"
+    >
       All writings <span class="glyph">&rarr;</span>
     </NuxtLink>
   </section>

@@ -3,7 +3,11 @@ export const DAY = 86_400_000
 // 0 → "01"
 export const rowNumber = (index: number) => String(index + 1).padStart(2, '0')
 
-export const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`
+export function plural(count: number, noun: string) {
+  return `${count} ${noun}${count === 1
+    ? ''
+    : 's'}`
+}
 
 // Minutes to read a Markdown body, at 230 words a minute; 0 when it holds no text.
 // The body is minimark: text nodes are strings, elements are [tag, props, ...children]

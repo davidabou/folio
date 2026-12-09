@@ -15,10 +15,22 @@ onMounted(() => setTimeout(() => { intro.value = false }, 1800))
 
 <template>
   <div class="min-h-screen bg-paper px-5 py-14 text-ink">
-    <main class="relative mx-auto max-w-160 border border-transparent" :class="{ intro }">
-      <span v-for="side in sides" :key="side" :class="side" class="intro-line absolute bg-frame" aria-hidden="true" />
+    <main
+      class="relative mx-auto max-w-160 border border-transparent"
+      :class="{ intro }"
+    >
+      <span
+        v-for="side in sides"
+        :key="side"
+        :class="side"
+        class="intro-line absolute bg-frame"
+        aria-hidden="true"
+      />
       <div class="rule-b flex items-center justify-between pl-5">
-        <span v-if="route.path === '/'" class="mono text-mute">DA — 001</span>
+        <span
+          v-if="route.path === '/'"
+          class="mono text-mute"
+        >DA — 001</span>
         <Breadcrumb v-else />
         <HeaderTools />
       </div>

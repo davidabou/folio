@@ -17,7 +17,9 @@ const reference = {
 
 function onEnter(e: MouseEvent) {
   const el = e.currentTarget as HTMLElement
-  const index = [...el.getClientRects()].findIndex(r => e.clientY >= r.top && e.clientY <= r.bottom)
+  const index = [
+    ...el.getClientRects()
+  ].findIndex(r => e.clientY >= r.top && e.clientY <= r.bottom)
   link.value = el
   line.value = Math.max(index, 0)
 }
@@ -32,14 +34,24 @@ function onEnter(e: MouseEvent) {
     :content="{ side: 'top', sideOffset: 12 }"
     :ui="{ content: 'relative rounded-none border border-frame bg-paper shadow-none ring-0' }"
   >
-    <ProseA :href="href" @mouseenter="onEnter">
+    <ProseA
+      :href="href"
+      @mouseenter="onEnter"
+    >
       <slot />
     </ProseA>
 
     <template #content>
       <FrameCorners />
       <!-- `animated` keeps every frame of a GIF, which webp can hold in a fraction of the size -->
-      <NuxtImg :src="image" :alt="alt" width="192" format="webp" :modifiers="{ animated: true }" class="block w-48" />
+      <NuxtImg
+        :src="image"
+        :alt="alt"
+        width="192"
+        format="webp"
+        :modifiers="{ animated: true }"
+        class="block w-48"
+      />
     </template>
   </UPopover>
 </template>

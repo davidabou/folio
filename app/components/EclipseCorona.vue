@@ -102,7 +102,7 @@ void main() {
 `
 
 let probe: CanvasRenderingContext2D | undefined
-const parseColor = (value: string): [number, number, number] => {
+function parseColor(value: string): [number, number, number] {
   probe ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
   probe.clearRect(0, 0, 1, 1)
   probe.fillStyle = value.trim()
@@ -167,13 +167,19 @@ onMounted(() => {
 
   const draw = () => {
     const elapsed = performance.now() - start
-    gl.uniform1f(uTime, reduced.matches ? 12 : elapsed / 1000 + 12)
-    gl.uniform1f(uIntro, reduced.matches ? 1 : Math.min(elapsed / INTRO_MS, 1))
+    gl.uniform1f(uTime, reduced.matches
+      ? 12
+      : elapsed / 1000 + 12)
+    gl.uniform1f(uIntro, reduced.matches
+      ? 1
+      : Math.min(elapsed / INTRO_MS, 1))
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
   const loop = () => {
     draw()
-    frame = visible && !reduced.matches ? requestAnimationFrame(loop) : 0
+    frame = visible && !reduced.matches
+      ? requestAnimationFrame(loop)
+      : 0
   }
   const play = () => {
     if (!frame) frame = requestAnimationFrame(loop)
@@ -194,7 +200,10 @@ onMounted(() => {
     setColors()
     draw()
   })
-  themer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  themer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class']
+  })
 
   const viewer = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting
@@ -202,7 +211,9 @@ onMounted(() => {
   })
   viewer.observe(el)
 
-  const onMotion = () => (reduced.matches ? draw() : play())
+  const onMotion = () => (reduced.matches
+    ? draw()
+    : play())
   reduced.addEventListener('change', onMotion)
 
   stop = () => {
@@ -219,5 +230,9 @@ onBeforeUnmount(() => stop())
 </script>
 
 <template>
-  <canvas ref="canvas" class="pointer-events-none absolute inset-0 size-full" aria-hidden="true" />
+  <canvas
+    ref="canvas"
+    class="pointer-events-none absolute inset-0 size-full"
+    aria-hidden="true"
+  />
 </template>

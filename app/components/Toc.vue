@@ -8,8 +8,18 @@ const { page } = defineProps<{
 const items = computed(() => {
   let section = 0
   return (page.body?.toc?.links ?? []).flatMap(link => [
-    { id: link.id, text: link.text, number: rowNumber(section++), level: 2 },
-    ...(link.children ?? []).map(child => ({ id: child.id, text: child.text, number: '', level: 3 }))
+    {
+      id: link.id,
+      text: link.text,
+      number: rowNumber(section++),
+      level: 2
+    },
+    ...(link.children ?? []).map(child => ({
+      id: child.id,
+      text: child.text,
+      number: '',
+      level: 3
+    }))
   ])
 })
 
@@ -18,7 +28,7 @@ const items = computed(() => {
 // the last one runs to the end of the text.
 const visible = ref<string[]>([])
 let frame = 0
-const update = () => {
+function update() {
   frame = 0
   const headings = items.value.map(({ id }) => document.getElementById(id))
   const end = headings.at(-1)?.parentElement?.getBoundingClientRect().bottom ?? 0
@@ -30,7 +40,7 @@ const update = () => {
     return top < innerHeight && bottom > 0
   }).map(({ id }) => id)
 }
-const onScroll = () => {
+function onScroll() {
   frame ||= requestAnimationFrame(update)
 }
 
@@ -46,16 +56,22 @@ onBeforeUnmount(() => {
 })
 
 // The hash is swapped in place, keeping the router's history state, so the router doesn't jump there itself
-const go = (id: string) => {
+function go(id: string) {
   document.getElementById(id)!.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+    behavior: prefersReducedMotion()
+      ? 'auto'
+      : 'smooth'
   })
   history.replaceState(history.state, '', `#${id}`)
 }
 </script>
 
 <template>
-  <nav v-if="items.length > 1" class="rule-b grid grid-cols-[3.5rem_minmax(0,1fr)] xl:hidden" aria-label="Contents">
+  <nav
+    v-if="items.length > 1"
+    class="rule-b grid grid-cols-[3.5rem_minmax(0,1fr)] xl:hidden"
+    aria-label="Contents"
+  >
     <ListHead :columns="['No.', 'Contents']" />
 
     <a
@@ -68,15 +84,27 @@ const go = (id: string) => {
       <span class="mono border-r border-rule py-2.5 pl-5 leading-5 text-mute group-hover:text-acc">
         {{ item.number }}
       </span>
-      <span class="flex items-center justify-between gap-3 py-2.5 pr-5 text-sm leading-5" :class="item.number ? 'pl-5' : 'pl-9'">
+      <span
+        class="flex items-center justify-between gap-3 py-2.5 pr-5 text-sm leading-5"
+        :class="item.number ? 'pl-5' : 'pl-9'"
+      >
         {{ item.text }}
-        <span class="glyph text-mute opacity-0 transition-opacity group-hover:text-acc group-hover:opacity-100" aria-hidden="true">&darr;</span>
+        <span
+          class="glyph text-mute opacity-0 transition-opacity group-hover:text-acc group-hover:opacity-100"
+          aria-hidden="true"
+        >&darr;</span>
       </span>
     </a>
   </nav>
 
-  <aside v-if="items.length > 1" class="absolute top-0 right-full bottom-0 hidden w-52 pr-8 xl:block">
-    <nav class="toc-rail sticky top-14 border border-frame" aria-label="Contents">
+  <aside
+    v-if="items.length > 1"
+    class="absolute top-0 right-full bottom-0 hidden w-52 pr-8 xl:block"
+  >
+    <nav
+      class="toc-rail sticky top-14 border border-frame"
+      aria-label="Contents"
+    >
       <FrameCorners />
 
       <div class="mono grid grid-cols-[2.25rem_minmax(0,1fr)] border-b border-frame text-[10px] text-mute">

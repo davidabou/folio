@@ -5,8 +5,8 @@ defineProps<{
 }>()
 
 const slots = defineSlots<{
-  subtitle?(): VNode[]
-  default?(): VNode[]
+  subtitle?: () => VNode[]
+  default?: () => VNode[]
 }>()
 </script>
 
@@ -17,9 +17,15 @@ const slots = defineSlots<{
         {{ title }}
       </h1>
       <p v-if="slots.subtitle">
-        <slot name="subtitle" mdc-unwrap="p" />
+        <slot
+          name="subtitle"
+          mdc-unwrap="p"
+        />
       </p>
-      <p v-if="slots.default" class="text-sm text-mute">
+      <p
+        v-if="slots.default"
+        class="text-sm text-mute"
+      >
         <slot mdc-unwrap="p" />
       </p>
     </div>

@@ -35,7 +35,10 @@ function clear() {
 <template>
   <div class="col-span-full flex border-b border-rule">
     <label class="flex min-w-0 flex-1 items-center gap-3 pl-5">
-      <UIcon name="i-lucide-search" class="size-3.5 shrink-0 text-mute" />
+      <UIcon
+        name="i-lucide-search"
+        class="size-3.5 shrink-0 text-mute"
+      />
       <input
         v-model="search"
         type="text"
@@ -46,10 +49,18 @@ function clear() {
         class="mono min-w-0 flex-1 bg-transparent py-3 text-ink outline-none placeholder:text-mute"
       >
     </label>
-    <span class="mono flex items-center px-4 text-mute tabular-nums" aria-live="polite">
+    <span
+      class="mono flex items-center px-4 text-mute tabular-nums"
+      aria-live="polite"
+    >
       {{ shown === total ? total : `${shown} / ${total}` }}
     </span>
-    <UButton v-if="filtering" icon="i-lucide-x" label="Clear" @click="clear" />
+    <UButton
+      v-if="filtering"
+      icon="i-lucide-x"
+      label="Clear"
+      @click="clear"
+    />
     <UButton
       v-for="option in sorts"
       :key="option.key"
@@ -61,7 +72,10 @@ function clear() {
     />
   </div>
 
-  <div v-if="tags.length" class="col-span-full flex flex-wrap gap-x-4 gap-y-1 border-b border-rule px-5 py-3">
+  <div
+    v-if="tags.length"
+    class="col-span-full flex flex-wrap gap-x-4 gap-y-1 border-b border-rule px-5 py-3"
+  >
     <UButton
       v-for="tag in tags"
       :key="tag"
