@@ -65,12 +65,8 @@ const moon = computed(() => {
     d: `M40 4 A36 36 0 0 ${outer} 40 76 A${rx} 36 0 0 ${terminator} 40 4 Z`,
     name,
     pct: lit.toLocaleString('en-US', { style: 'percent', maximumFractionDigits: 1 }),
-    flip: SOUTH.test(timeZone.value)
-      ? 'translate(80 0) scale(-1 1)'
-      : undefined,
-    toFull: toFull === 0
-      ? 'today'
-      : `in ${plural(toFull, 'day')}`
+    flip: SOUTH.test(timeZone.value) ? 'translate(80 0) scale(-1 1)' : undefined,
+    toFull: toFull === 0 ? 'today' : `in ${plural(toFull, 'day')}`
   }
 })
 </script>

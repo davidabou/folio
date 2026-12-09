@@ -5,18 +5,14 @@ const { featured = false } = defineProps<{
 
 const { data: writings } = await useAsyncData(`writings:${featured ? 'featured' : 'all'}`, () => {
   const query = queryCollection('writings')
-  return (featured
-    ? query.where('featured', '=', true)
-    : query).order('date', 'DESC').all()
+  return (featured ? query.where('featured', '=', true) : query).order('date', 'DESC').all()
 })
 
 const { search, sort, selectedTags, allTags, shown: filtered } = useListFilter(writings, {
   text: w => [w.title, w.description],
   name: w => w.title
 })
-const shown = computed(() => featured
-  ? writings.value ?? []
-  : filtered.value)
+const shown = computed(() => featured ? writings.value ?? [] : filtered.value)
 </script>
 
 <template>

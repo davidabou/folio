@@ -10,9 +10,7 @@ export function useCursorFollow(container: Ref<HTMLElement | undefined>) {
   const x = useSpring(mouseX, follow)
   const y = useSpring(mouseY, follow)
 
-  const style = computed(() => reducedMotion.value
-    ? { x: mouseX, y: mouseY }
-    : { x, y })
+  const style = computed(() => reducedMotion.value ? { x: mouseX, y: mouseY } : { x, y })
 
   function move(e: MouseEvent) {
     const rect = container.value!.getBoundingClientRect()

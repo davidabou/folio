@@ -25,9 +25,7 @@ export function useListFilter<T extends { tags?: string[] }>(
         ...(item.tags ?? [])
       ].some(s => s?.toLowerCase().includes(q)))
     )
-    return sort.value === 'a-z'
-      ? [...matches].sort((a, b) => name(a).localeCompare(name(b)))
-      : matches
+    return sort.value === 'a-z' ? [...matches].sort((a, b) => name(a).localeCompare(name(b))) : matches
   })
 
   return {

@@ -7,9 +7,7 @@ const { featured = false } = defineProps<{
 
 const { data: projects } = await useAsyncData(featured ? 'projects-featured' : 'projects', () => {
   const query = queryCollection('projects')
-  return (featured
-    ? query.where('featured', '=', true)
-    : query).order('date', 'DESC').order('stem', 'ASC').all()
+  return (featured ? query.where('featured', '=', true) : query).order('date', 'DESC').order('stem', 'ASC').all()
 })
 
 const NuxtLink = resolveComponent('NuxtLink')
@@ -18,9 +16,7 @@ const { search, sort, selectedTags, allTags, shown: filtered } = useListFilter(p
   text: p => [p.name, p.description],
   name: p => p.name
 })
-const shown = computed(() => featured
-  ? projects.value ?? []
-  : filtered.value)
+const shown = computed(() => featured ? projects.value ?? [] : filtered.value)
 
 const href = (project: { url?: string, github?: string }) => project.url || project.github
 

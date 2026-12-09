@@ -58,9 +58,7 @@ onBeforeUnmount(() => {
 // The hash is swapped in place, keeping the router's history state, so the router doesn't jump there itself
 function go(id: string) {
   document.getElementById(id)!.scrollIntoView({
-    behavior: prefersReducedMotion()
-      ? 'auto'
-      : 'smooth'
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
   })
   history.replaceState(history.state, '', `#${id}`)
 }

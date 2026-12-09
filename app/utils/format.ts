@@ -4,9 +4,7 @@ export const DAY = 86_400_000
 export const rowNumber = (index: number) => String(index + 1).padStart(2, '0')
 
 export function plural(count: number, noun: string) {
-  return `${count} ${noun}${count === 1
-    ? ''
-    : 's'}`
+  return `${count} ${noun}${count === 1 ? '' : 's'}`
 }
 
 // Minutes to read a Markdown body, at 230 words a minute; 0 when it holds no text.

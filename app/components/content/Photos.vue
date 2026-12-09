@@ -9,9 +9,7 @@ const { items, start = 1 } = defineProps<{
 
 const dialog = ref<HTMLDialogElement>()
 const opened = ref<number>()
-const current = computed(() => opened.value === undefined
-  ? undefined
-  : items[opened.value])
+const current = computed(() => opened.value === undefined ? undefined : items[opened.value])
 
 // Rendered before opening, so the dialog can focus its close button
 async function show(index: number) {

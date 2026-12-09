@@ -167,19 +167,13 @@ onMounted(() => {
 
   const draw = () => {
     const elapsed = performance.now() - start
-    gl.uniform1f(uTime, reduced.matches
-      ? 12
-      : elapsed / 1000 + 12)
-    gl.uniform1f(uIntro, reduced.matches
-      ? 1
-      : Math.min(elapsed / INTRO_MS, 1))
+    gl.uniform1f(uTime, reduced.matches ? 12 : elapsed / 1000 + 12)
+    gl.uniform1f(uIntro, reduced.matches ? 1 : Math.min(elapsed / INTRO_MS, 1))
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
   const loop = () => {
     draw()
-    frame = visible && !reduced.matches
-      ? requestAnimationFrame(loop)
-      : 0
+    frame = visible && !reduced.matches ? requestAnimationFrame(loop) : 0
   }
   const play = () => {
     if (!frame) frame = requestAnimationFrame(loop)
@@ -211,9 +205,7 @@ onMounted(() => {
   })
   viewer.observe(el)
 
-  const onMotion = () => (reduced.matches
-    ? draw()
-    : play())
+  const onMotion = () => (reduced.matches ? draw() : play())
   reduced.addEventListener('change', onMotion)
 
   stop = () => {

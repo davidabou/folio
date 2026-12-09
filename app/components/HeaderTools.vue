@@ -7,9 +7,7 @@ const colorMode = useColorMode()
 const themeAnimated = ref(false)
 async function toggleTheme(event: MouseEvent) {
   themeAnimated.value = true
-  const next = colorMode.value === 'dark'
-    ? 'light'
-    : 'dark'
+  const next = colorMode.value === 'dark' ? 'light' : 'dark'
   const swap = async () => {
     colorMode.preference = next
     // color mode swaps the <html> class in a watcher, which has run once the tick flushes
@@ -37,9 +35,7 @@ async function toggleTheme(event: MouseEvent) {
 // The server can't know the mode, so the label waits for the client to avoid a hydration mismatch
 const themeLabel = computed(() => {
   if (colorMode.unknown) return 'Theme'
-  return colorMode.value === 'dark'
-    ? 'Light mode'
-    : 'Dark mode'
+  return colorMode.value === 'dark' ? 'Light mode' : 'Dark mode'
 })
 
 const toolClass = 'h-11 w-12 justify-center border-l border-rule hover:text-acc'

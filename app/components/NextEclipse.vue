@@ -6,9 +6,7 @@ const MOON_R = 24
 const GLOW_R = 36
 
 function coordinate(value: number, positive: string, negative: string) {
-  return `${Math.abs(value).toFixed(1)}°${value >= 0
-    ? positive
-    : negative}`
+  return `${Math.abs(value).toFixed(1)}°${value >= 0 ? positive : negative}`
 }
 
 const now = useNow()
