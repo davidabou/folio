@@ -58,11 +58,13 @@ async function show(index: number) {
       class="relative m-0 border border-frame bg-paper"
     >
       <FrameCorners />
-      <img
+      <NuxtImg
         :src="current.src"
         :alt="current.alt"
-        class="block max-h-[80vh] max-w-[90vw]"
-      >
+        width="1080"
+        densities="x1"
+        class="block h-auto max-h-[80vh] w-auto max-w-[90vw]"
+      />
       <figcaption class="mono grid grid-cols-[3.5rem_minmax(0,1fr)_auto] border-t border-frame">
         <span class="border-r border-rule py-3 pl-5 text-mute">{{ rowNumber(start - 1 + opened) }}</span>
         <span class="truncate px-5 py-3">{{ current.caption }}</span>
@@ -73,7 +75,10 @@ async function show(index: number) {
           <span
             class="glyph"
             aria-hidden="true"
-          >&cross;</span>
+          >
+            &cross;
+          </span>
+
           Close
         </UButton>
       </figcaption>
