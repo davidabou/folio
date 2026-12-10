@@ -1,22 +1,23 @@
 ---
 name: deslop
-description: Remove AI-generated code slop and clean up code style
+description: Remove AI-generated slop from recent changes and bring them in line with the codebase's style
 ---
 
 # Remove AI code slop
 
-Check the diff against main and remove AI-generated slop introduced in the branch.
+Clean up the uncommitted changes, or the unpushed commits if the tree is clean. Only touch lines they added or modified.
 
-## Focus Areas
+## Focus areas
 
-- Extra comments that are unnecessary or inconsistent with local style
-- Defensive checks or try/catch blocks that are abnormal for trusted code paths
-- Casts to `any` used only to bypass type issues
-- Deeply nested code that should be simplified with early returns
-- Other patterns inconsistent with the file and surrounding codebase
+- Comments: keep only those that explain a non-obvious *why*, in the local tone. Remove paraphrases of the code, obvious examples, JSDoc, banners and comments about the change itself.
+- Defensive code: no `try/catch` around trusted code. Use `!` when a value is guaranteed; keep `?.` and `??` only where null is real.
+- Types: no `any` or `as unknown as`.
+- Imports: drop explicit imports of what Nuxt auto-imports (Vue APIs, composables, utils, components).
+- Structure: one-line early returns, one-line short ternaries, short plain names, no helper or composable for a single caller.
+- Styling: theme tokens (`ink`, `mute`, `rule`, `frame`, `acc`, `paper`) instead of raw colors, the custom classes in `app/assets/css/main.css`, and site-wide Nuxt UI restyling in `app/app.config.ts`.
 
 ## Guardrails
 
 - Keep behavior unchanged unless fixing a clear bug.
-- Prefer minimal, focused edits over broad rewrites.
+- Run `bun run lint:fix` then `bun run lint`.
 - Keep the final summary concise (1-3 sentences).
