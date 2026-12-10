@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Animated corona of a total solar eclipse, drawn with a WebGL fragment shader.
+// Animated corona of a total solar eclipse, drawn with a WebGPU fragment shader.
 const props = withDefaults(defineProps<{ moonRadius?: number }>(), { moonRadius: 24 })
 const emit = defineEmits<{ unsupported: [] }>()
 
@@ -7,38 +7,43 @@ const INTRO_MS = 2400
 
 const canvas = ref<HTMLCanvasElement>()
 
-const VERTEX = `
-attribute vec2 aPos;
-void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
-`
+const SHADER = /* wgsl */ `
+struct Uniforms {
+  res: vec2f,
+  time: f32,
+  intro: f32,
+  ink: vec3f,
+  radius: f32,
+  moon: vec3f,
+}
 
-const FRAGMENT = `
-precision highp float;
-uniform vec2 uRes;
-uniform float uTime;
-uniform float uIntro;
-uniform float uRadius;
-uniform vec3 uInk;
-uniform vec3 uMoon;
+@group(0) @binding(0) var<uniform> u: Uniforms;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
+@vertex
+fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  var pos = array<vec2f, 3>(vec2f(-1.0, -1.0), vec2f(3.0, -1.0), vec2f(-1.0, 3.0));
+  return vec4f(pos[i], 0.0, 1.0);
+}
+
+fn hash(q: vec2f) -> f32 {
+  var p = fract(q * vec2f(123.34, 456.21));
+  p = p + dot(p, p + 45.32);
   return fract(p.x * p.y);
 }
 
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), u.x), u.y);
+fn noise(p: vec2f) -> f32 {
+  let i = floor(p);
+  let f = fract(p);
+  let s = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2f(1.0, 0.0)), s.x),
+             mix(hash(i + vec2f(0.0, 1.0)), hash(i + 1.0), s.x), s.y);
 }
 
-float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 5; i++) {
+fn fbm(q: vec2f) -> f32 {
+  var p = q;
+  var v = 0.0;
+  var a = 0.5;
+  for (var i = 0; i < 5; i++) {
     v += a * noise(p);
     p = p * 2.03 + 17.1;
     a *= 0.5;
@@ -46,58 +51,60 @@ float fbm(vec2 p) {
   return v;
 }
 
-void main() {
-  vec2 p = gl_FragCoord.xy - 0.5 * uRes;
-  float r = length(p) / uRadius;
-  float d = max(r - 1.0, 0.0);
-  float t = uTime;
+@fragment
+fn fs(@builtin(position) frag: vec4f) -> @location(0) vec4f {
+  // WebGPU puts the origin top-left; flipping y keeps the streamers where the WebGL version had them
+  let coord = vec2f(frag.x, u.res.y - frag.y);
+  let p = coord - 0.5 * u.res;
+  let r = length(p) / u.radius;
+  let d = max(r - 1.0, 0.0);
+  let t = u.time;
   // Sampling noise on the unit circle keeps the pattern seamless all the way round.
   // Nothing moves sideways: streamers stay where they are and only change shape or flow outward.
-  vec2 dir = p / max(length(p), 1e-4);
+  let dir = p / max(length(p), 1e-4);
 
   // Broad streamers: some directions reach far out, others die quickly.
   // Two fixed layouts cross-fade, so streamers grow and fade in place
-  float morph = 0.5 + 0.5 * sin(t * 0.35);
-  float reach = mix(fbm(dir * 2.2), fbm(dir * 2.2 + 31.7), morph);
-  reach = smoothstep(0.25, 0.8, reach);
+  let morph = 0.5 + 0.5 * sin(t * 0.35);
+  let reach = smoothstep(0.25, 0.8, mix(fbm(dir * 2.2), fbm(dir * 2.2 + 31.7), morph));
 
   // Intro: the Moon fades in, a flash runs round its limb as totality begins,
   // then the corona unfurls outward from the limb
-  float moonIn = smoothstep(0.0, 0.25, uIntro);
-  float grow = smoothstep(0.15, 1.0, uIntro);
-  grow = 1.0 - pow(1.0 - grow, 3.0);
-  float span = mix(0.03, 1.0, grow);
-  float flash = exp(-pow((uIntro - 0.22) * 7.0, 2.0));
+  let moonIn = smoothstep(0.0, 0.25, u.intro);
+  let ease = 1.0 - smoothstep(0.15, 1.0, u.intro);
+  let span = mix(0.03, 1.0, 1.0 - ease * ease * ease);
+  let beat = (u.intro - 0.22) * 7.0;
+  let flash = exp(-beat * beat);
 
-  float falloff = exp(-d / span * mix(5.5, 1.2, reach)) * smoothstep(0.1, 0.45, uIntro);
+  let falloff = exp(-d / span * mix(5.5, 1.2, reach)) * smoothstep(0.1, 0.45, u.intro);
 
   // Fine radial filaments flowing outward from the limb
-  float rays = fbm(dir * 14.0 + vec2(0.0, d * 1.4 - t * 0.35));
+  var rays = fbm(dir * 14.0 + vec2f(0.0, d * 1.4 - t * 0.35));
   rays = 0.45 + 0.75 * rays * rays;
 
   // Turbulent wisps rising through the halo
-  vec2 q = p / uRadius;
-  float wisps = 0.7 + 0.6 * fbm(q * 1.8 - dir * t * 0.25);
+  let q = p / u.radius;
+  let wisps = 0.7 + 0.6 * fbm(q * 1.8 - dir * t * 0.25);
 
   // Slow breathing of the overall brightness
-  float breath = 0.9 + 0.1 * sin(t * 0.9) * sin(t * 0.37 + 1.3);
+  let breath = 0.9 + 0.1 * sin(t * 0.9) * sin(t * 0.37 + 1.3);
 
   // Thin bright inner ring right at the Moon's limb, flickering a little
-  float flicker = mix(noise(dir * 6.0), noise(dir * 6.0 + 9.1), 0.5 + 0.5 * sin(t * 1.3));
-  float limb = exp(-d * 30.0) * (0.8 + 0.35 * flicker) * moonIn * (1.0 + 1.6 * flash);
+  let flicker = mix(noise(dir * 6.0), noise(dir * 6.0 + 9.1), 0.5 + 0.5 * sin(t * 1.3));
+  let limb = exp(-d * 30.0) * (0.8 + 0.35 * flicker) * moonIn * (1.0 + 1.6 * flash);
 
-  float corona = clamp((falloff * rays * wisps * breath) * 0.85 + limb * 0.9, 0.0, 1.0);
+  var corona = clamp((falloff * rays * wisps * breath) * 0.85 + limb * 0.9, 0.0, 1.0);
 
   // Fade towards the canvas edges so streamers never end on a hard line
-  vec2 e = 1.0 - abs(gl_FragCoord.xy / uRes * 2.0 - 1.0);
+  let e = 1.0 - abs(coord / u.res * 2.0 - 1.0);
   corona *= smoothstep(0.0, 0.35, min(e.x, e.y));
 
   // The corona only exists outside the disc, so nothing shows through while the Moon fades in
-  float disc = 1.0 - smoothstep(1.0 - 1.2 / uRadius, 1.0, r);
+  let disc = 1.0 - smoothstep(1.0 - 1.2 / u.radius, 1.0, r);
   corona *= 1.0 - disc;
-  float moon = disc * moonIn;
+  let moon = disc * moonIn;
   // Premultiplied alpha: the corona is --ink at its intensity, the Moon is opaque --rule
-  gl_FragColor = vec4(mix(uInk * corona, uMoon, moon), mix(corona, 1.0, moon));
+  return vec4f(mix(u.ink * corona, u.moon, moon), mix(corona, 1.0, moon));
 }
 `
 
@@ -111,53 +118,58 @@ function parseColor(value: string): [number, number, number] {
   return [r! / 255, g! / 255, b! / 255]
 }
 
+let disposed = false
 let stop = () => {}
 
-onMounted(() => {
-  const el = canvas.value
-  const gl = el?.getContext('webgl', { premultipliedAlpha: true, antialias: false })
-  if (!el || !gl) return emit('unsupported')
+async function setup(el: HTMLCanvasElement) {
+  const adapter = await navigator.gpu?.requestAdapter()
+  const device = await adapter?.requestDevice()
+  const context = el.getContext('webgpu')
+  if (disposed) return device?.destroy()
+  if (!device || !context) return emit('unsupported')
 
-  const compile = (type: number, source: string) => {
-    const shader = gl.createShader(type)!
-    gl.shaderSource(shader, source)
-    gl.compileShader(shader)
-    return shader
+  const format = navigator.gpu.getPreferredCanvasFormat()
+  context.configure({ device, format, alphaMode: 'premultiplied' })
+
+  const shader = device.createShaderModule({ code: SHADER })
+  const pipeline = await device
+    .createRenderPipelineAsync({
+      layout: 'auto',
+      vertex: { module: shader, entryPoint: 'vs' },
+      fragment: { module: shader, entryPoint: 'fs', targets: [{ format }] },
+      primitive: { topology: 'triangle-list' }
+    })
+    .catch(() => undefined)
+  if (disposed) return device.destroy()
+  if (!pipeline) {
+    device.destroy()
+    return emit('unsupported')
   }
-  const program = gl.createProgram()!
-  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX))
-  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT))
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return emit('unsupported')
-  gl.useProgram(program)
 
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-  const aPos = gl.getAttribLocation(program, 'aPos')
-  gl.enableVertexAttribArray(aPos)
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0)
-
-  const u = (name: string) => gl.getUniformLocation(program, name)
-  const uRes = u('uRes')
-  const uTime = u('uTime')
-  const uIntro = u('uIntro')
-  const uRadius = u('uRadius')
-  const uInk = u('uInk')
-  const uMoon = u('uMoon')
+  // res.xy, time, intro, ink.rgb, radius, moon.rgb, padding
+  const uniforms = new Float32Array(12)
+  const buffer = device.createBuffer({
+    size: uniforms.byteLength,
+    usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST
+  })
+  const bindGroup = device.createBindGroup({
+    layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer } }]
+  })
 
   const setColors = () => {
     const styles = getComputedStyle(el)
-    gl.uniform3fv(uInk, parseColor(styles.getPropertyValue('--ink')))
-    gl.uniform3fv(uMoon, parseColor(styles.getPropertyValue('--rule')))
+    uniforms.set(parseColor(styles.getPropertyValue('--ink')), 4)
+    uniforms.set(parseColor(styles.getPropertyValue('--rule')), 8)
   }
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio, 2)
-    el.width = Math.round(el.clientWidth * dpr)
-    el.height = Math.round(el.clientHeight * dpr)
-    gl.viewport(0, 0, el.width, el.height)
-    gl.uniform2f(uRes, el.width, el.height)
-    gl.uniform1f(uRadius, props.moonRadius * dpr)
+    el.width = Math.max(1, Math.round(el.clientWidth * dpr))
+    el.height = Math.max(1, Math.round(el.clientHeight * dpr))
+    uniforms[0] = el.width
+    uniforms[1] = el.height
+    uniforms[7] = props.moonRadius * dpr
   }
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -167,9 +179,24 @@ onMounted(() => {
 
   const draw = () => {
     const elapsed = performance.now() - start
-    gl.uniform1f(uTime, reduced.matches ? 12 : elapsed / 1000 + 12)
-    gl.uniform1f(uIntro, reduced.matches ? 1 : Math.min(elapsed / INTRO_MS, 1))
-    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    uniforms[2] = reduced.matches ? 12 : elapsed / 1000 + 12
+    uniforms[3] = reduced.matches ? 1 : Math.min(elapsed / INTRO_MS, 1)
+    device.queue.writeBuffer(buffer, 0, uniforms)
+
+    const encoder = device.createCommandEncoder()
+    const pass = encoder.beginRenderPass({
+      colorAttachments: [{
+        view: context.getCurrentTexture().createView(),
+        clearValue: [0, 0, 0, 0],
+        loadOp: 'clear',
+        storeOp: 'store'
+      }]
+    })
+    pass.setPipeline(pipeline)
+    pass.setBindGroup(0, bindGroup)
+    pass.draw(3)
+    pass.end()
+    device.queue.submit([encoder.finish()])
   }
   const loop = () => {
     draw()
@@ -208,17 +235,37 @@ onMounted(() => {
   const onMotion = () => (reduced.matches ? draw() : play())
   reduced.addEventListener('change', onMotion)
 
-  stop = () => {
+  const teardown = () => {
     cancelAnimationFrame(frame)
     resizer.disconnect()
     themer.disconnect()
     viewer.disconnect()
     reduced.removeEventListener('change', onMotion)
-    gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
+
+  // A lost device (driver reset, GPU switch) leaves a frozen frame, so hand over to the fallback
+  device.lost.then((info) => {
+    if (info.reason === 'destroyed') return
+    teardown()
+    context.unconfigure()
+    emit('unsupported')
+  })
+
+  stop = () => {
+    teardown()
+    device.destroy()
+  }
+}
+
+onMounted(() => {
+  if (canvas.value) setup(canvas.value).catch(() => emit('unsupported'))
+  else emit('unsupported')
 })
 
-onBeforeUnmount(() => stop())
+onBeforeUnmount(() => {
+  disposed = true
+  stop()
+})
 </script>
 
 <template>

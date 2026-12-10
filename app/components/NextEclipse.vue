@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { NextGlobalSolarEclipse, SearchGlobalSolarEclipse } from 'astronomy-engine'
 
-// In px: the Moon is the same size in the WebGL corona and in the SVG fallback
 const MOON_R = 24
 const GLOW_R = 36
 
@@ -10,9 +9,7 @@ function coordinate(value: number, positive: string, negative: string) {
 }
 
 const now = useNow()
-const noWebgl = ref(false)
-
-// The peak's time in the visitor's timezone, which the server doesn't know
+const noGpu = ref(false)
 const peakTime = ref<string>()
 
 onMounted(() => {
@@ -26,7 +23,6 @@ onMounted(() => {
 })
 
 const eclipse = computed(() => {
-  // Total solar eclipses come every ~18 months, so this skips a handful of partial/annular ones at most
   let next = SearchGlobalSolarEclipse(new Date(now.value))
   while (next.kind !== 'total') next = NextGlobalSolarEclipse(next.peak)
   const peak = next.peak.date
@@ -66,10 +62,10 @@ const eclipse = computed(() => {
       >
         <EclipseCorona
           :moon-radius="MOON_R"
-          @unsupported="noWebgl = true"
+          @unsupported="noGpu = true"
         />
         <svg
-          v-if="noWebgl"
+          v-if="noGpu"
           width="80"
           height="80"
           viewBox="0 0 80 80"
