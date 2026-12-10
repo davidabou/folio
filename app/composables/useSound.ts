@@ -9,12 +9,10 @@ function noise(audio: AudioContext) {
   return buffer
 }
 
-// ±amount around 1, so repeated sounds never come out exactly the same
 function jitter(amount: number) {
   return 1 + (Math.random() * 2 - 1) * amount
 }
 
-// A filtered burst of the noise grain, read from a random point of it
 function scratch(audio: AudioContext, t: number, filter: BiquadFilterType, frequency: number, q: number, gain: number, decay: number) {
   const source = audio.createBufferSource()
   const band = audio.createBiquadFilter()
@@ -54,8 +52,6 @@ export function useSound() {
     return audio
   }
 
-  // A drafting tick: the scratch of a pencil lead on paper over a short, dry sine around C5,
-  // both kept below the 2–5kHz range where the ear is most sensitive
   function tick() {
     const audio = context()
     if (!audio) return
@@ -74,14 +70,12 @@ export function useSound() {
     scratch(audio, t, 'bandpass', 1800, 1.2, 0.08, 0.012)
   }
 
-  // A keystroke: the pencil scratch alone, shorter and softer than the tick, never twice the same
   function type() {
     const audio = context()
     if (!audio) return
     scratch(audio, audio.currentTime, 'bandpass', 1500 * jitter(0.1), 1.4, 0.06 * jitter(0.2), 0.009 * jitter(0.15))
   }
 
-  // A deletion: a duller, longer rub, like an eraser
   function erase() {
     const audio = context()
     if (!audio) return

@@ -26,7 +26,6 @@ const SOUTH = new RegExp([
 ].join('|'))
 
 const now = useNow()
-// UTC on the server and during hydration, then the visitor's own timezone
 const timeZone = ref('UTC')
 
 onMounted(() => {
@@ -35,7 +34,6 @@ onMounted(() => {
 
 const moon = computed(() => {
   const date = new Date(now.value)
-  // Calendar day in the visitor's timezone, as a day count, so "today" means their today
   const day = (d: Date) => {
     const [y, m, dd] = new Intl.DateTimeFormat('en-CA', { timeZone: timeZone.value }).format(d).split('-').map(Number)
     return Date.UTC(y!, m! - 1, dd!) / DAY
@@ -46,13 +44,11 @@ const moon = computed(() => {
   const phase = phaseAngle(date) / 360
   const lit = Illumination(Body.Moon, date).phase_fraction
 
-  // Quarter names only on the day they happen; the in-between names cover the rest
   const quarter = SearchMoonQuarter(new Date(now.value - DAY))
   const name = day(quarter.time.date) === today
     ? QUARTERS[quarter.quarter]
     : BETWEEN[Math.floor(phase * 4)]
 
-  // A full moon always comes within one lunar month
   const toFull = day(SearchMoonPhase(180, date, 30)!.date) - today
 
   const rx = (36 * Math.abs(1 - 2 * lit)).toFixed(2)

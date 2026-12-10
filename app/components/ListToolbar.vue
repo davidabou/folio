@@ -5,7 +5,6 @@ const { tags, label, shown, total } = defineProps<{
   tags: string[]
   shown: number
   total: number
-  // aria-label of the search field
   label: string
 }>()
 

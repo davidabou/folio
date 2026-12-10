@@ -1,7 +1,5 @@
 export type ListSort = 'newest' | 'a-z'
 
-// A search, a filter by tags and a sort over a list already ordered newest first.
-// `text` gives the strings the search looks in, `name` the one A–Z sorts on
 export function useListFilter<T extends { tags?: string[] }>(
   items: Ref<T[] | null | undefined>,
   { text, name }: { text: (item: T) => (string | undefined)[], name: (item: T) => string }

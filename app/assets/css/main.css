@@ -61,7 +61,7 @@ body {
   text-underline-offset: 4px;
 }
 
-/* A symbol (arrow, cross…) in the sans font; inline-block keeps it out of its link's underline */
+/* A symbol in the sans font */
 @utility glyph {
   display: inline-block;
   font-family: var(--font-sans);
@@ -79,7 +79,6 @@ body {
   font-style: italic;
   font-size: 18px;
 
-  /* In a writing, the serif follows the paragraph's size, a touch bigger since Instrument Serif runs small */
   article & {
     font-size: 1.15em;
   }

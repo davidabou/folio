@@ -10,6 +10,7 @@ const sides = [
 
 // The intro plays on the first load only, not on every navigation between pages
 const intro = useState('intro', () => true)
+
 onMounted(() => setTimeout(() => { intro.value = false }, 1800))
 </script>
 

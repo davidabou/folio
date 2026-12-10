@@ -23,9 +23,6 @@ const items = computed(() => {
   ])
 })
 
-// The sections in view, as many as the window shows. A section runs from its heading to the
-// next one at its level or above, so a section stays lit while its subsections are read;
-// the last one runs to the end of the text.
 const visible = ref<string[]>([])
 let frame = 0
 function update() {
@@ -122,8 +119,6 @@ function go(id: string) {
             :aria-current="visible.includes(item.id) || undefined"
             @click.prevent="go(item.id)"
           >
-            <!-- The sections in view are marked on the frame's edge. The mark runs over the row's
-                 divider, so marks of sections next to each other join into one line -->
             <span
               class="absolute top-0 -bottom-px -left-px w-px bg-acc transition-opacity group-last/row:bottom-0"
               :class="visible.includes(item.id) ? 'opacity-100' : 'opacity-0'"

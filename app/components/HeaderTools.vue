@@ -1,10 +1,10 @@
 <script setup lang="ts">
+const colorMode = useColorMode()
 const sound = useSound()
 const soundLabel = computed(() => sound.enabled.value ? 'Mute sounds' : 'Unmute sounds')
 
-const colorMode = useColorMode()
-// The crescent only animates once the visitor has clicked, not on the first load
 const themeAnimated = ref(false)
+
 async function toggleTheme(event: MouseEvent) {
   themeAnimated.value = true
   const next = colorMode.value === 'dark' ? 'light' : 'dark'
@@ -59,8 +59,6 @@ const toolClass = 'h-11 w-12 justify-center border-l border-rule hover:text-acc'
         :class="toolClass"
         @click="toggleTheme"
       >
-        <!-- One disc with a shadow that the theme class slides over it to cut a crescent,
-             so the server renders the right shape too -->
         <svg
           width="16"
           height="16"

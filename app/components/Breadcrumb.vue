@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
 
-// /writings/foo → ['/writings', '/writings/foo']
 const paths = computed(() => {
   const segments = route.path.split('/').filter(Boolean)
   return segments.map((_, i) => `/${segments.slice(0, i + 1).join('/')}`)
@@ -34,7 +33,9 @@ const crumbs = computed(() => paths.value.map(path => ({
         <NuxtLink
           to="/"
           class="block py-3.5 hover:text-acc"
-        >David Abou</NuxtLink>
+        >
+          David Abou
+        </NuxtLink>
       </li>
       <li
         v-for="(crumb, i) in crumbs"
@@ -57,7 +58,9 @@ const crumbs = computed(() => paths.value.map(path => ({
           v-else
           aria-current="page"
           class="truncate py-3.5 text-ink"
-        >{{ crumb.label }}</span>
+        >
+          {{ crumb.label }}
+        </span>
       </li>
     </ol>
   </nav>

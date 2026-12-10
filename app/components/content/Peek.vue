@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// A link that shows an image above it on hover, for writings:
-// :peek[link text]{href="…" image="…" alt="…"}
 defineProps<{
   href: string
   image: string
@@ -8,7 +6,7 @@ defineProps<{
 }>()
 
 // A link broken over two lines has a box per line: the popover sits over the hovered line,
-// not centred on the box around both. Read live, so it follows the page as it scrolls.
+// not centred on the box around both.
 const link = shallowRef<HTMLElement>()
 const line = ref(0)
 const reference = {
@@ -43,7 +41,6 @@ function onEnter(e: MouseEvent) {
 
     <template #content>
       <FrameCorners />
-      <!-- `animated` keeps every frame of a GIF, which webp can hold in a fraction of the size -->
       <NuxtImg
         :src="image"
         :alt="alt"

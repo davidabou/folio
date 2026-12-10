@@ -1,6 +1,5 @@
 export const DAY = 86_400_000
 
-// 0 → "01"
 export const rowNumber = (index: number) => String(index + 1).padStart(2, '0')
 
 export function plural(count: number, noun: string) {
