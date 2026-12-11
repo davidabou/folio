@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineSitemapSchema } from '@nuxtjs/seo/content'
 
 export default defineContentConfig({
   collections: {
@@ -9,7 +10,8 @@ export default defineContentConfig({
         title: z.string().optional(),
         description: z.string().optional(),
         date: z.string().optional(),
-        tags: z.array(z.string()).optional()
+        tags: z.array(z.string()).optional(),
+        sitemap: defineSitemapSchema()
       })
     }),
     projects: defineCollection({

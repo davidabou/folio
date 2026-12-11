@@ -5,7 +5,8 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/ui',
     'nuxt-studio',
-    'motion-v/nuxt'
+    'motion-v/nuxt',
+    '@nuxtjs/seo'
   ],
   devtools: { enabled: true },
   app: {
@@ -18,6 +19,12 @@ export default defineNuxtConfig({
     }
   },
   css: ['@/assets/css/main.css'],
+  site: {
+    url: 'https://folio.abou.dev',
+    name: 'David Abou',
+    description: 'Software engineer, stargazer on the side.',
+    defaultLocale: 'en'
+  },
   content: {
     experimental: { sqliteConnector: 'bun' }
   },
@@ -37,5 +44,18 @@ export default defineNuxtConfig({
         }
       }
     ]
-  }
+  },
+  schemaOrg: {
+    identity: {
+      type: 'Person',
+      name: 'David Abou',
+      jobTitle: 'Software Engineer',
+      url: 'https://folio.abou.dev',
+      sameAs: [
+        'https://github.com/davidabou',
+        'https://linkedin.com/in/david-abou24'
+      ]
+    }
+  },
+  skewProtection: false
 })
