@@ -1,0 +1,8 @@
+{
+  "name": "Tempo",
+  "description": "A HR desktop application for tracking employee time and attendance.",
+  "screenshotUrl": "/images/projects/tempo.png",
+  "date": "2026-11-05",
+  "featured": true,
+  "tags": ["tauri", "nuxt", "typescript", "windows"]
+}

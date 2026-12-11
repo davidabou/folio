@@ -1,0 +1,9 @@
+{
+  "name": "Pmdr",
+  "description": "A minimalistic Pomodoro timer.",
+  "url": "https://pmdr.abou.dev",
+  "github": "https://github.com/davidabou/pmdr",
+  "screenshotUrl": "/images/projects/pmdr.png",
+  "date": "2026-05-30",
+  "tags": ["nuxt", "typescript", "open-source"]
+}

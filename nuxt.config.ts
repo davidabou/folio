@@ -1,98 +1,66 @@
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
-  compatibilityDate: '2025-07-15',
-
-  devtools: { enabled: true },
-
-  css: ['./app/assets/css/main.css'],
-
-  vite: {
-    plugins: [tailwindcss()]
-  },
-
   modules: [
     '@nuxt/content',
-    '@nuxt/fonts',
-    '@nuxt/icon',
+    '@nuxt/eslint',
     '@nuxt/image',
-    '@nuxtjs/seo',
-    '@vueuse/nuxt',
+    '@nuxt/ui',
+    'nuxt-studio',
     'motion-v/nuxt',
-    'nuxt-llms',
-    'nuxt-studio'
+    '@nuxtjs/seo',
+    '@vercel/analytics'
   ],
-
-  fonts: {
-    families: [
-      {
-        name: 'Overused Grotesk VF',
-        provider: 'local',
-        src: '/fonts/overused-grotesk-vf.woff2',
-        weights: ['100 900']
-      }
-    ]
+  devtools: { enabled: true },
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+      ]
+    }
   },
-
-  icon: {
-    mode: 'svg',
-    customCollections: [
-      {
-        prefix: 'custom',
-        dir: './app/assets/icons'
-      }
-    ]
-  },
-
+  css: ['@/assets/css/main.css'],
   site: {
     url: 'https://folio.abou.dev',
     name: 'David Abou',
-    indexable: true
+    description: 'Software engineer, stargazer on the side.',
+    defaultLocale: 'en'
   },
-
-  studio: {
-    route: '/admin',
-    repository: {
-      provider: 'github',
-      owner: 'davidabou',
-      repo: 'folio'
+  content: {
+    experimental: { sqliteConnector: 'bun' }
+  },
+  compatibilityDate: '2025-07-15',
+  eslint: {
+    config: {
+      stylistic: { commaDangle: 'never', braceStyle: '1tbs' }
     }
   },
-
-  robots: {
-    disallow: ['/admin']
-  },
-
-  nitro: {
-    prerender: {
-      crawlLinks: true,
-      routes: ['/']
-    }
-  },
-
-  llms: {
-    domain: 'https://folio.abou.dev',
-    title: 'David A. - Full-Stack Developer',
-    description:
-      'I craft high-performance web applications using modern technologies, with a dedicated focus on seamless user experiences.',
-    full: {
-      title: 'David A. - Complete Profile',
-      description:
-        "Comprehensive overview of David's career path, educational background at Epitech, and key milestones including the creation of Harmonix and OverDev."
-    },
-    notes: [
-      'Contact email: hey@abou.dev',
-      'Current Role: Full-Stack Developer',
-      'Call to action: Book a 30min call via https://cal.com/david-abou/30min'
-    ],
-    sections: [
+  fonts: {
+    families: [
       {
-        title: 'Home',
-        description:
-          "Showcase of David's latest projects and a brief introduction to his expertise in web development.",
-        contentCollection: 'content',
-        contentFilters: [{ field: 'path', operator: '=', value: '/' }]
+        name: 'Allo',
+        provider: 'npm',
+        providerOptions: {
+          npm: { package: 'allo-font', file: 'allo.css' }
+        }
       }
     ]
-  }
+  },
+  ogImage: {
+    // Otherwise the renderer fetches fonts over HTTP, which Vercel's deployment protection blocks on previews
+    bundleFonts: true
+  },
+  schemaOrg: {
+    identity: {
+      type: 'Person',
+      name: 'David Abou',
+      jobTitle: 'Software Engineer',
+      url: 'https://folio.abou.dev',
+      sameAs: [
+        'https://github.com/davidabou',
+        'https://linkedin.com/in/david-abou24'
+      ]
+    }
+  },
+  skewProtection: false
 })

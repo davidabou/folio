@@ -1,0 +1,27 @@
+import { useMotionValue, useReducedMotion, useSpring } from 'motion-v'
+
+export function useCursorFollow(container: Ref<HTMLElement | undefined>) {
+  const reducedMotion = useReducedMotion()
+
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  const follow = { stiffness: 150, damping: 20, mass: 0.5 }
+  const x = useSpring(mouseX, follow)
+  const y = useSpring(mouseY, follow)
+
+  const style = computed(() => reducedMotion.value ? { x: mouseX, y: mouseY } : { x, y })
+
+  function move(e: MouseEvent) {
+    const rect = container.value!.getBoundingClientRect()
+    mouseX.set(e.clientX - rect.left)
+    mouseY.set(e.clientY - rect.top)
+  }
+
+  function snap() {
+    x.jump(mouseX.get())
+    y.jump(mouseY.get())
+  }
+
+  return { style, reducedMotion, move, snap }
+}

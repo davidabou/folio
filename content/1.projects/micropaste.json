@@ -1,0 +1,10 @@
+{
+  "name": "Micropaste",
+  "description": "A far better Win+V.",
+  "url": "https://micropaste.abou.dev",
+  "github": "https://github.com/davidabou/micropaste",
+  "screenshotUrl": "/images/projects/micropaste.png",
+  "date": "2026-10-11",
+  "featured": true,
+  "tags": ["tauri", "nuxt", "typescript", "open-source", "windows"]
+}

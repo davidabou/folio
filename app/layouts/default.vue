@@ -1,25 +1,49 @@
-<template>
-  <div class="bg-neutral-50">
-    <div class="sm:px-8 mx-auto max-w-4xl">
-      <div class="px-2 bg-neutral-100 ring ring-neutral-200 shadow-xs">
-        <main
-          class="flex flex-col px-8 py-16 border-x border-neutral-200 min-h-dvh bg-white shadow-xs overflow-hidden"
-        >
-          <slot />
+<script setup lang="ts">
+const route = useRoute()
 
-          <Motion
-            as="span"
-            class="mx-auto mt-16 text-xs text-neutral-500"
-            :initial="{ opacity: 0, y: 10 }"
-            :while-in-view="{ opacity: 1, y: 0 }"
-            :in-view-options="{ once: true }"
-            :transition="{ duration: 0.15 }"
-          >
-            <UiLink to="https://github.com/davidabou/folio">source</UiLink> ·
-            crafted with 🖤 by me
-          </Motion>
-        </main>
+const sides = [
+  'intro-x -inset-x-px -top-px h-px origin-left',
+  'intro-y -inset-y-px -right-px w-px origin-top',
+  'intro-x -inset-x-px -bottom-px h-px origin-right',
+  'intro-y -inset-y-px -left-px w-px origin-bottom'
+]
+
+// The intro plays on the first load only, not on every navigation between pages
+const intro = useState('intro', () => true)
+
+onMounted(() => setTimeout(() => { intro.value = false }, 1800))
+</script>
+
+<template>
+  <div class="min-h-screen bg-paper px-5 py-14 text-ink">
+    <main
+      class="relative mx-auto max-w-160 border border-transparent"
+      :class="{ intro }"
+    >
+      <span
+        v-for="side in sides"
+        :key="side"
+        :class="side"
+        class="intro-line absolute bg-frame"
+        aria-hidden="true"
+      />
+      <div class="rule-b flex items-center justify-between pl-5">
+        <span
+          v-if="route.path === '/'"
+          class="mono text-mute"
+        >DA — 001</span>
+        <Breadcrumb v-else />
+        <HeaderTools />
       </div>
-    </div>
+
+      <slot />
+
+      <footer class="mono flex flex-wrap text-mute">
+        <span class="flex-1 px-5 py-3.5">&copy; {{ new Date().getFullYear() }}</span>
+        <MoonPhase />
+      </footer>
+
+      <FrameCorners intro />
+    </main>
   </div>
 </template>
