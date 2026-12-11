@@ -6,7 +6,8 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     'nuxt-studio',
     'motion-v/nuxt',
-    '@nuxtjs/seo'
+    '@nuxtjs/seo',
+    '@vercel/analytics'
   ],
   devtools: { enabled: true },
   app: {
