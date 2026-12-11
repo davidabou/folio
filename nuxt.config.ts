@@ -45,6 +45,10 @@ export default defineNuxtConfig({
       }
     ]
   },
+  ogImage: {
+    // Otherwise the renderer fetches fonts over HTTP, which Vercel's deployment protection blocks on previews
+    bundleFonts: true
+  },
   schemaOrg: {
     identity: {
       type: 'Person',
